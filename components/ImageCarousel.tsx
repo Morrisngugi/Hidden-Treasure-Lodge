@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PhotographyLabel } from "@/components/PhotographyLabel";
 import type { ImageAsset } from "@/lib/images";
 
@@ -13,7 +13,35 @@ type ImageCarouselProps = {
 
 export function ImageCarousel({ assets, label, priority }: ImageCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [allowReducedMotionPlayback, setAllowReducedMotionPlayback] = useState(false);
   const activeAsset = assets[activeIndex];
+  const playbackAllowed = !prefersReducedMotion || allowReducedMotionPlayback;
+  const isAutoPlaying = isPlaying && playbackAllowed && !isHovered && !isFocused;
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    if (!isAutoPlaying || assets.length < 2) {
+      return;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % assets.length);
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [activeIndex, assets.length, isAutoPlaying]);
 
   if (!activeAsset) {
     return null;
@@ -25,6 +53,17 @@ export function ImageCarousel({ assets, label, priority }: ImageCarouselProps) {
       aria-label={`${label} photos`}
       aria-roledescription="carousel"
       className="absolute inset-0"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setIsFocused(true)}
+      onBlurCapture={(event) => {
+        if (
+          !(event.relatedTarget instanceof Node) ||
+          !event.currentTarget.contains(event.relatedTarget)
+        ) {
+          setIsFocused(false);
+        }
+      }}
     >
       <Image
         src={activeAsset.path}
@@ -58,12 +97,52 @@ export function ImageCarousel({ assets, label, priority }: ImageCarouselProps) {
             </svg>
           </button>
           <span
-            aria-live="polite"
+            aria-live={isAutoPlaying ? "off" : "polite"}
             aria-atomic="true"
             className="rounded-full bg-ink/80 px-3 py-1.5 text-xs font-semibold text-white"
           >
             {activeIndex + 1} / {assets.length}
           </span>
+          <button
+            type="button"
+            aria-label={
+              isPlaying && playbackAllowed
+                ? `Pause ${label} slideshow`
+                : `Play ${label} slideshow`
+            }
+            onClick={() => {
+              if (isPlaying && playbackAllowed) {
+                setIsPlaying(false);
+                return;
+              }
+
+              setIsPlaying(true);
+              if (prefersReducedMotion) {
+                setAllowReducedMotionPlayback(true);
+              }
+            }}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-ink/80 text-white shadow-quiet transition hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            {isPlaying && playbackAllowed ? (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-4 w-4"
+              >
+                <path d="M8 5h3v14H8zM15 5h3v14h-3z" />
+              </svg>
+            ) : (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-4 w-4"
+              >
+                <path d="m8 5 11 7-11 7z" />
+              </svg>
+            )}
+          </button>
           <button
             type="button"
             aria-label={`Next image in ${label} carousel`}
