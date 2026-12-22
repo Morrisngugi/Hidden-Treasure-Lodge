@@ -12,37 +12,52 @@ export function RoomCategoryCard({ category }: RoomCategoryCardProps) {
       <div className="relative aspect-[16/10] overflow-hidden bg-cream">
         <Image
           src={category.image.path}
-          alt={category.image.alt}
+          alt=""
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 420px"
           className="object-cover"
           style={{ objectPosition: category.image.position }}
         />
+        <p className="absolute inset-x-0 bottom-0 bg-ink/80 px-3 py-2 text-center text-[10px] font-semibold text-white">
+          Reference image — not verified lodge photography
+        </p>
       </div>
 
       <div className="p-7">
         <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
-          Room category
+          Accommodation
         </p>
         <h3 className="mt-3 font-serif text-3xl text-ink">{category.title}</h3>
         <p className="mt-4 text-sm leading-6 text-stone">{category.description}</p>
 
-        <details className="mt-6 border-t border-ink/10 pt-5">
+        <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/10" aria-label={`${category.title} nightly rates`}>
+          {category.rates.map((rate) => (
+            <li key={rate.id} className="flex items-center justify-between gap-3 py-4">
+              <div>
+                <p className="text-sm font-semibold text-ink">{rate.label}</p>
+                <p className="mt-1 text-sm text-stone">
+                  <span className="font-bold text-ink">KSh {rate.amount}</span> per night
+                </p>
+              </div>
+              <a
+                href={`?rate=${encodeURIComponent(rate.id)}#stay-enquiry`}
+                aria-label={`Enquire about ${category.title}, ${rate.label}, KSh ${rate.amount} per night`}
+                className="shrink-0 rounded-[8px] border border-gold px-3 py-2 text-[10px] font-bold uppercase tracking-[0.08em] text-ink transition hover:bg-gold"
+              >
+                Enquire
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <details className="mt-5 border-t border-ink/10 pt-5">
           <summary className="cursor-pointer text-xs font-bold uppercase tracking-[0.16em] text-ink">
-            View Details
+            Room details
           </summary>
           <div className="mt-5">
             <RoomDetailTemplate category={category} compact />
           </div>
         </details>
-
-        <a
-          href="#stay-enquiry"
-          aria-label={`Enquire about ${category.title}`}
-          className="mt-6 inline-flex rounded-[10px] border-2 border-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:bg-gold"
-        >
-          Enquire About This Room
-        </a>
       </div>
     </article>
   );

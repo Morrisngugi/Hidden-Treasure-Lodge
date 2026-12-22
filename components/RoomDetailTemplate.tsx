@@ -23,13 +23,10 @@ export function RoomDetailTemplate({
             <dd className="mt-1 font-semibold text-ink">{category.amenities}</dd>
           </div>
           <div>
-            <dt className="text-stone">Rates</dt>
-            <dd className="mt-1 font-semibold text-ink">Pending owner confirmation</dd>
+            <dt className="text-stone">Current details</dt>
+            <dd className="mt-1 font-semibold text-ink">{category.confirmationNote}</dd>
           </div>
         </dl>
-        <p className="mt-6 border-l-2 border-gold pl-4 text-sm leading-6 text-stone">
-          {category.confirmationNote}
-        </p>
       </div>
     );
   }
@@ -39,12 +36,15 @@ export function RoomDetailTemplate({
       <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-cream">
         <Image
           src={category.image.path}
-          alt={category.image.alt}
+          alt=""
           fill
           sizes="(max-width: 1024px) 100vw, 60vw"
           className="object-cover"
           style={{ objectPosition: category.image.position }}
         />
+        <p className="absolute inset-x-0 bottom-0 bg-ink/80 px-3 py-2 text-center text-[10px] font-semibold text-white">
+          Reference image — not verified lodge photography
+        </p>
       </div>
 
       <div>
@@ -65,7 +65,13 @@ export function RoomDetailTemplate({
           </div>
           <div>
             <dt className="text-stone">Rates</dt>
-            <dd className="mt-1 font-semibold text-ink">Pending owner confirmation</dd>
+            <dd className="mt-1 grid gap-2 font-semibold text-ink">
+              {category.rates.map((rate) => (
+                <span key={rate.id}>
+                  {rate.label}: KSh {rate.amount} per night
+                </span>
+              ))}
+            </dd>
           </div>
         </dl>
 

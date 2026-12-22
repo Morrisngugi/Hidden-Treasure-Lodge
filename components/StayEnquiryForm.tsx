@@ -1,18 +1,20 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import { roomCategories } from "@/lib/roomCategories";
 
-const roomOptions = [
-  "Standard Room",
-  "Deluxe Room",
-  "Executive Suite",
-] as const;
+const roomOptions = roomCategories.flatMap((category) =>
+  category.rates.map((rate) => ({
+    ...rate,
+    categoryTitle: category.title,
+  })),
+);
 
 type FormValues = {
   checkIn: string;
   checkOut: string;
   guests: string;
-  room: string;
+  rateOptionId: string;
   name: string;
   email: string;
   phone: string;
@@ -23,7 +25,7 @@ const initialValues: FormValues = {
   checkIn: "",
   checkOut: "",
   guests: "2",
-  room: "",
+  rateOptionId: "",
   name: "",
   email: "",
   phone: "",
@@ -34,9 +36,26 @@ export function StayEnquiryForm() {
   const [step, setStep] = useState(1);
   const [values, setValues] = useState(initialValues);
   const [status, setStatus] = useState("");
+  const [rateMessage, setRateMessage] = useState("");
+
+  useEffect(() => {
+    const requestedRateId = new URLSearchParams(window.location.search).get("rate");
+    if (!requestedRateId) return;
+
+    const requestedRate = roomOptions.find((option) => option.id === requestedRateId);
+    if (!requestedRate) {
+      setRateMessage(
+        "The accommodation option in this link was not recognized. Choose an option below.",
+      );
+      return;
+    }
+
+    setValues((current) => ({ ...current, rateOptionId: requestedRate.id }));
+  }, []);
 
   function updateValue(field: keyof FormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
+    if (field === "rateOptionId") setRateMessage("");
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -57,6 +76,10 @@ export function StayEnquiryForm() {
     setStep((current) => Math.max(1, current - 1));
     setStatus("");
   }
+
+  const selectedRate = roomOptions.find(
+    (option) => option.id === values.rateOptionId,
+  );
 
   return (
     <section
@@ -158,6 +181,17 @@ export function StayEnquiryForm() {
                   className="mt-2 w-full rounded-[8px] border border-ink/20 px-4 py-3 text-base font-normal text-ink"
                 />
               </label>
+              {rateMessage ? (
+                <p role="alert" className="mt-5 text-sm font-semibold text-ink">
+                  {rateMessage}
+                </p>
+              ) : null}
+              {selectedRate ? (
+                <p className="mt-5 rounded-[10px] border border-gold/50 bg-cream p-4 text-sm leading-6 text-ink">
+                  Selected option: {selectedRate.categoryTitle} · {selectedRate.label} · KSh{" "}
+                  {selectedRate.amount} per night. It will be preselected in the next step.
+                </p>
+              ) : null}
             </div>
           ) : null}
 
@@ -166,32 +200,43 @@ export function StayEnquiryForm() {
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
                 Step 2 · Room selection
               </p>
-              <h3 className="mt-3 font-serif text-3xl text-ink">Select a room category</h3>
+              <h3 className="mt-3 font-serif text-3xl text-ink">
+                Select accommodation and occupancy
+              </h3>
               <fieldset className="mt-6 grid gap-3">
-                <legend className="sr-only">Room category</legend>
-                {roomOptions.map((room) => (
+                <legend className="sr-only">Accommodation rate option</legend>
+                {roomOptions.map((option) => (
                   <label
-                    key={room}
+                    key={option.id}
                     className={`flex cursor-pointer items-center gap-3 rounded-[10px] border p-4 ${
-                      values.room === room
+                      values.rateOptionId === option.id
                         ? "border-gold bg-cream"
                         : "border-ink/15"
                     }`}
                   >
                     <input
                       type="radio"
-                      name="room"
-                      value={room}
+                      name="rate-option"
+                      value={option.id}
                       required
-                      checked={values.room === room}
-                      onChange={(event) => updateValue("room", event.target.value)}
+                      checked={values.rateOptionId === option.id}
+                      onChange={(event) =>
+                        updateValue("rateOptionId", event.target.value)
+                      }
                     />
-                    <span className="font-semibold text-ink">{room}</span>
+                    <span className="flex flex-col gap-1">
+                      <span className="font-semibold text-ink">
+                        {option.categoryTitle} · {option.label}
+                      </span>
+                      <span className="text-sm text-stone">
+                        KSh {option.amount} per night
+                      </span>
+                    </span>
                   </label>
                 ))}
               </fieldset>
               <p className="mt-5 text-sm leading-6 text-stone">
-                Room details and availability require owner confirmation.
+                This is a preference only; it does not check live availability or confirm a booking.
               </p>
             </div>
           ) : null}
@@ -270,8 +315,12 @@ export function StayEnquiryForm() {
                   <dd className="mt-1 font-semibold text-ink">{values.guests}</dd>
                 </div>
                 <div className="border-b border-ink/10 pb-4">
-                  <dt className="text-stone">Room category</dt>
-                  <dd className="mt-1 font-semibold text-ink">{values.room}</dd>
+                  <dt className="text-stone">Selected accommodation option</dt>
+                  <dd className="mt-1 font-semibold text-ink">
+                    {selectedRate
+                      ? `${selectedRate.categoryTitle} · ${selectedRate.label} · KSh ${selectedRate.amount} per night`
+                      : "No option selected"}
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-stone">Guest</dt>

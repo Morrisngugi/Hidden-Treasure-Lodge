@@ -117,10 +117,13 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Accommodation"
               title="Comfort, with room to unwind."
-              description="Three room categories identified in the existing lodge website. Current descriptions, bed types, occupancy limits, amenities and rates require owner confirmation."
+              description="Compare cottages, Deluxe, Executive and Standard options. Rates below are owner-supplied; room details from the existing lodge website require current confirmation."
               centered
             />
-            <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <p className="mt-5 text-center text-sm text-stone">
+              All prices are in KSh (KES) per night.
+            </p>
+            <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {roomCategories.map((category) => (
                 <RoomCategoryCard key={category.id} category={category} />
               ))}
