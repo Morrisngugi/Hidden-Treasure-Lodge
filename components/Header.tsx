@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { publicAssetPath } from "@/lib/publicAssetPath";
 
 const navigation = [
   { label: "Accommodation", href: "#accommodation" },
@@ -34,7 +35,7 @@ export function Header() {
         <a href="#top" aria-label="Hidden Treasure Lodge home" className="shrink-0">
           <span className="block rounded-[6px] bg-cream/95 px-2 py-1">
             <Image
-              src="/images/logo.jpeg"
+              src={publicAssetPath("/images/logo.jpeg")}
               alt="Hidden Treasure Lodge"
               width={530}
               height={331}
