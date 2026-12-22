@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { imageAssets } from "@/lib/images";
+import { PhotographyLabel } from "@/components/PhotographyLabel";
 
 export function NatureSection() {
   return (
@@ -19,47 +20,35 @@ export function NatureSection() {
               className="object-cover"
               style={{ objectPosition: imageAssets.hero.position }}
             />
+            <PhotographyLabel asset={imageAssets.hero} />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/65 via-transparent to-transparent" />
           </div>
 
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-gold">
-              Waterfall & natural surroundings
+              Our location
             </p>
             <h2
               id="location-title"
               className="mt-5 font-serif text-4xl leading-[1.05] text-white sm:text-6xl"
             >
-              Nature is central to the lodge story.
+              Find us in Giampampo, Tharaka Nithi.
             </h2>
             <p className="mt-6 text-base leading-8 text-white/70">
-              The existing lodge website describes a waterfall setting, gardens and natural
-              surroundings. These details remain provisional until the owner confirms them.
+              Hidden Treasure Lodge is near Chuka University, along the Nairobi–Meru Highway.
             </p>
 
             <dl className="mt-8 grid gap-5 text-sm">
               <div>
-                <dt className="text-white/55">Location text</dt>
+                <dt className="text-white/55">Location</dt>
                 <dd className="mt-1 font-semibold text-white">
-                  Chuka, Tharaka Nithi, Kenya
+                  Giampampo, Tharaka Nithi County, Kenya
                 </dd>
               </div>
               <div>
-                <dt className="text-white/55">Route</dt>
+                <dt className="text-white/55">Directions</dt>
                 <dd className="mt-1 font-semibold text-white">
-                  Giampampo, approximately 2 km past Chuka University on the Nairobi–Meru Highway
-                </dd>
-              </div>
-              <div>
-                <dt className="text-white/55">Natural identity</dt>
-                <dd className="mt-1 font-semibold text-white">
-                  Tungu Falls / waterfall setting — owner confirmation required
-                </dd>
-              </div>
-              <div>
-                <dt className="text-white/55">Gardens & nearby attractions</dt>
-                <dd className="mt-1 font-semibold text-white">
-                  Pending owner confirmation
+                  Approximately 2 km past Chuka University on the Nairobi–Meru Highway
                 </dd>
               </div>
             </dl>

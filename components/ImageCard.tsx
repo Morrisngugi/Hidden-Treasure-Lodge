@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ImageAsset } from "@/lib/images";
+import { PhotographyLabel } from "@/components/PhotographyLabel";
 
 type ImageCardProps = {
   asset: ImageAsset;
@@ -40,6 +41,7 @@ export function ImageCard({
           style={{ objectPosition: asset.position }}
           priority={priority}
         />
+        <PhotographyLabel asset={asset} />
       </div>
       <div className="p-7">
         <h3 className={`font-serif text-2xl ${dark ? "text-white" : "text-ink"}`}>

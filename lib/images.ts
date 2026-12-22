@@ -82,10 +82,10 @@ export const imageAssets = {
     position: "center",
     photographyStatus: "owner-authorized",
   },
-  deluxeRoomBalcony: {
+  deluxeRoomAdditionalPhoto: {
     path: publicAssetPath("/images/rooms/deluxe-room-balcony.jpg"),
     category: "Accommodation",
-    alt: "Deluxe room bed beside the balcony doorway, with yellow curtains and trees outside.",
+    alt: "Deluxe room with a bed, yellow curtains and a window.",
     placement: "Accommodation introduction",
     position: "center",
     photographyStatus: "owner-authorized",

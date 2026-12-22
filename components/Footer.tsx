@@ -22,7 +22,6 @@ export function Footer() {
             <a href="#experiences" className="text-white/75 hover:text-gold">Experiences</a>
             <a href="#wellness" className="text-white/75 hover:text-gold">Wellness</a>
             <a href="#location" className="text-white/75 hover:text-gold">Location</a>
-            <a href="#trust" className="text-white/75 hover:text-gold">Trust & planning</a>
             <a href="#gallery" className="text-white/75 hover:text-gold">Gallery</a>
           </nav>
         </div>
@@ -32,13 +31,14 @@ export function Footer() {
             Reservations
           </h2>
           <p className="mt-5 text-sm leading-6 text-white/65">
-            Contact details and reservation instructions are pending owner confirmation.
+            Use the stay enquiry form to prepare a message for email or WhatsApp. The lodge will
+            confirm availability after receiving your enquiry.
           </p>
           <a
             href="#stay-enquiry"
             className="mt-5 inline-flex rounded-[8px] bg-gold px-5 py-3 text-sm font-bold text-ink"
           >
-            Reservation enquiry
+            Stay enquiry
           </a>
         </div>
       </div>
@@ -46,7 +46,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-2 px-5 py-5 text-xs text-white/55 sm:px-8 md:flex-row md:items-center md:justify-between">
           <p>© 2026 Hidden Treasure Lodge. All rights reserved.</p>
-          <p>Official website — information pending owner confirmation.</p>
+          <p>Giampampo, Tharaka Nithi County, Kenya</p>
         </div>
       </div>
     </footer>

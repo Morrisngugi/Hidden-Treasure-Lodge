@@ -92,7 +92,7 @@ export function StayEnquiryForm() {
     const requestedRate = roomOptions.find((option) => option.id === requestedRateId);
     if (!requestedRate) {
       setRateMessage(
-        "The accommodation option in this link was not recognized. Choose an option below.",
+        "This accommodation option is unavailable. Please choose one of the options below.",
       );
       return;
     }
@@ -136,7 +136,7 @@ export function StayEnquiryForm() {
       ) {
         setStep(1);
         setValidationMessage(
-          `This option accommodates up to ${formatGuestCapacity(selectedRate.maxGuestsPerRoom)} per room. For ${guestCount} guests, request at least ${minimumRoomsRequired} rooms or adjust the guest count to continue.`,
+          "Please update the number of rooms or guests before continuing.",
         );
         return;
       }
@@ -207,7 +207,7 @@ export function StayEnquiryForm() {
     event.preventDefault();
     setStep(incompleteStep);
     setValidationMessage(
-      "Complete the required enquiry details before opening an email or WhatsApp draft.",
+      "Please complete the required enquiry details before continuing.",
     );
   }
 
@@ -226,14 +226,12 @@ export function StayEnquiryForm() {
             id="stay-enquiry-title"
             className="mt-5 font-serif text-4xl leading-[1.05] text-ink sm:text-5xl"
           >
-            Plan an enquiry for your stay.
+            Enquire about your stay.
           </h2>
           <p className="mt-6 text-base leading-7 text-stone">
-            Complete the four steps, then open a prefilled email or WhatsApp draft.
-            This form does not check live availability or process payments.
-          </p>
-          <p className="mt-4 text-sm leading-6 text-stone">
-            Review and send the draft in your chosen app. The lodge must confirm availability.
+            Complete the four steps to prepare a message for email or WhatsApp, then review and
+            send it yourself. This form does not check live availability or take payment; the
+            lodge will confirm availability and booking details in its reply.
           </p>
 
           <ol className="mt-8 grid gap-3 text-sm" aria-label="Enquiry progress">
@@ -325,13 +323,12 @@ export function StayEnquiryForm() {
                       role="alert"
                       className="text-sm leading-6 text-ink"
                     >
-                      This accommodation option accommodates a maximum of{" "}
+                      This option accommodates up to{" "}
                       <strong>
-                        {formatGuestCapacity(selectedRate.maxGuestsPerRoom)} per room
+                        {formatGuestCapacity(selectedRate.maxGuestsPerRoom)} per room.
                       </strong>
-                      You have selected <strong>{guestCount} guests</strong>; request at
-                      least <strong>{minimumRoomsRequired} rooms</strong>, or adjust the
-                      guest number above.
+                      {" "}For <strong>{guestCount} guests</strong>, request at least{" "}
+                      <strong>{minimumRoomsRequired} rooms</strong> or adjust your guest count.
                     </p>
                   ) : (
                     <p
@@ -395,7 +392,7 @@ export function StayEnquiryForm() {
                 Step 2 · Room selection
               </p>
               <h3 className="mt-3 font-serif text-3xl text-ink">
-                Select accommodation and occupancy
+                Choose accommodation and rate
               </h3>
               <fieldset className="mt-6 grid gap-3">
                 <legend className="sr-only">Accommodation rate option</legend>
@@ -435,18 +432,17 @@ export function StayEnquiryForm() {
                   For {guestCount} guests, request at least {minimumRoomsRequired}{" "}
                   {minimumRoomsRequired === 1 ? "room" : "rooms"} at this option’s
                   capacity of {formatGuestCapacity(selectedRate.maxGuestsPerRoom)} per
-                  room. Current
-                  request:{" "}
+                  room. Currently requested:{" "}
                   {Number.isSafeInteger(requestedRoomCount)
                     ? `${requestedRoomCount} ${
                         requestedRoomCount === 1 ? "room" : "rooms"
                       }`
-                    : "not set"}
+                    : "Not specified"}
                   .
                 </p>
               ) : null}
               <p className="mt-5 text-sm leading-6 text-stone">
-                This is a preference only; it does not check live availability or confirm a booking.
+                This is an enquiry only. The lodge will confirm availability after receiving your message.
               </p>
             </div>
           ) : null}
@@ -521,13 +517,13 @@ export function StayEnquiryForm() {
                 <div className="border-b border-ink/10 pb-4">
                   <dt className="text-stone">Preferred dates</dt>
                   <dd className="mt-1 font-semibold text-ink">
-                    {values.checkIn || "Not provided"} → {values.checkOut || "Not provided"}
+                    {values.checkIn || "Not specified"} → {values.checkOut || "Not specified"}
                   </dd>
                 </div>
                 <div className="border-b border-ink/10 pb-4">
                   <dt className="text-stone">Number of nights</dt>
                   <dd className="mt-1 font-semibold text-ink">
-                    {numberOfNights ?? "Not available"}
+                    {numberOfNights ?? "—"}
                   </dd>
                 </div>
                 <div className="border-b border-ink/10 pb-4">
@@ -539,7 +535,7 @@ export function StayEnquiryForm() {
                   <dd className="mt-1 font-semibold text-ink">
                     {selectedRate
                       ? `${selectedRate.categoryTitle} · ${selectedRate.label}`
-                      : "No option selected"}
+                      : "Not selected"}
                     {selectedRate ? (
                       <>
                         <span className="block">
@@ -558,7 +554,7 @@ export function StayEnquiryForm() {
                   <dd className="mt-1 font-semibold text-ink">
                     {Number.isSafeInteger(requestedRoomCount)
                       ? requestedRoomCount
-                      : "Not provided"}
+                      : "Not specified"}
                   </dd>
                 </div>
                 <div className="border-b border-ink/10 pb-4">
@@ -571,7 +567,7 @@ export function StayEnquiryForm() {
                           selectedRate.amount,
                           requestedRoomCount,
                         )}`
-                      : "Not available"}
+                      : "—"}
                   </dd>
                 </div>
                 <div className="border-b border-ink/10 pb-4">
@@ -598,13 +594,12 @@ export function StayEnquiryForm() {
                 ) : null}
               </dl>
               <p className="mt-5 text-xs leading-5 text-stone">
-                The accommodation total is per night for all requested rooms; it is not
-                the full stay cost or a final booking total.
+                This is the total per night for all rooms, not the full cost of your stay.
               </p>
               <div className="mt-6 rounded-[12px] border-l-2 border-gold bg-cream p-5">
                 <p className="text-sm leading-6 text-stone">
-                  Choose a contact option to open this information as a draft. Nothing is sent
-                  automatically. Review and send it in your app; the lodge will confirm availability.
+                  Choose email or WhatsApp to open a prefilled message. Review and send it yourself;
+                  the lodge will confirm availability when it responds.
                 </p>
                 {contactLinks ? (
                   <>
@@ -614,7 +609,7 @@ export function StayEnquiryForm() {
                         onClick={handleContactClick}
                         className="rounded-[10px] bg-ink px-6 py-4 text-center text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-stone"
                       >
-                        Send via Email
+                        Open email
                       </a>
                       <a
                         href={contactLinks.whatsappHref}
@@ -623,7 +618,7 @@ export function StayEnquiryForm() {
                         rel="noopener noreferrer"
                         className="rounded-[10px] bg-[#218c58] px-6 py-4 text-center text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-[#176b42]"
                       >
-                        Send via WhatsApp
+                        Open WhatsApp
                       </a>
                     </div>
                     <p className="mt-4 text-xs text-stone">

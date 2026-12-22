@@ -4,6 +4,7 @@ import {
   type RoomCategory,
 } from "@/lib/roomCategories";
 import { RoomDetailTemplate } from "@/components/RoomDetailTemplate";
+import { RoomAmenities } from "@/components/RoomAmenities";
 import { roomIconAssets } from "@/lib/images";
 
 type RoomCategoryCardProps = {
@@ -22,11 +23,6 @@ export function RoomCategoryCard({ category }: RoomCategoryCardProps) {
           className="object-cover"
           style={{ objectPosition: category.image.position }}
         />
-        {category.image.photographyStatus === "reference" && (
-          <p className="absolute inset-x-0 bottom-0 bg-ink/80 px-3 py-2 text-center text-[10px] font-semibold text-white">
-            Reference image — not verified lodge photography
-          </p>
-        )}
       </div>
 
       <div className="p-7">
@@ -34,7 +30,21 @@ export function RoomCategoryCard({ category }: RoomCategoryCardProps) {
           Accommodation
         </p>
         <h3 className="mt-3 font-serif text-3xl text-ink">{category.title}</h3>
-        <p className="mt-4 text-sm leading-6 text-stone">{category.description}</p>
+        <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-ink">
+          <Image
+            src={roomIconAssets.bed.path}
+            alt=""
+            aria-hidden="true"
+            width={roomIconAssets.bed.width}
+            height={roomIconAssets.bed.height}
+            className="h-5 w-auto shrink-0"
+          />
+          {category.bedConfiguration}
+        </p>
+        {category.description ? (
+          <p className="mt-3 text-sm leading-6 text-stone">{category.description}</p>
+        ) : null}
+        <RoomAmenities />
 
         <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/10" aria-label={`${category.title} nightly rates`}>
           {category.rates.map((rate) => (
@@ -67,14 +77,16 @@ export function RoomCategoryCard({ category }: RoomCategoryCardProps) {
           ))}
         </ul>
 
-        <details className="mt-5 border-t border-ink/10 pt-5">
-          <summary className="cursor-pointer text-xs font-bold uppercase tracking-[0.16em] text-ink">
-            Room details
-          </summary>
-          <div className="mt-5">
-            <RoomDetailTemplate category={category} compact />
-          </div>
-        </details>
+        {category.gallery.length > 0 ? (
+          <details className="mt-5 border-t border-ink/10 pt-5">
+            <summary className="cursor-pointer text-xs font-bold uppercase tracking-[0.16em] text-ink">
+              More room photographs
+            </summary>
+            <div className="mt-5">
+              <RoomDetailTemplate category={category} compact />
+            </div>
+          </details>
+        ) : null}
       </div>
     </article>
   );

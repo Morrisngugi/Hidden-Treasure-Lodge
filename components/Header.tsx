@@ -67,7 +67,7 @@ export function Header() {
             href="#stay-enquiry"
             className="ml-3 rounded-[8px] bg-gold px-5 py-3 text-sm font-bold text-ink transition hover:bg-white"
           >
-            Book Your Stay
+            Enquire About a Stay
           </a>
         </nav>
 
@@ -102,7 +102,7 @@ export function Header() {
                 onClick={closeMobileMenu}
                 className="mt-5 rounded-[8px] bg-gold px-5 py-4 text-center text-sm font-bold text-ink"
               >
-                Book Your Stay
+                Enquire About a Stay
               </a>
             </div>
           </nav>

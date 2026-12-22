@@ -4,6 +4,7 @@ import {
   type RoomCategory,
 } from "@/lib/roomCategories";
 import { roomIconAssets } from "@/lib/images";
+import { RoomAmenities } from "@/components/RoomAmenities";
 
 type RoomDetailTemplateProps = {
   category: RoomCategory;
@@ -16,59 +17,24 @@ export function RoomDetailTemplate({
 }: RoomDetailTemplateProps) {
   if (compact) {
     return (
-      <div>
-        <dl className="grid gap-4 text-sm">
-          <div className="border-b border-ink/10 pb-4">
-            <dt className="text-stone">Bed configuration</dt>
-            <dd className="mt-2 flex items-start gap-2 font-semibold text-ink">
+      <div className="grid gap-3 sm:grid-cols-2">
+        {category.gallery.map((photo) => (
+          <figure key={photo.path} className="overflow-hidden rounded-[10px]">
+            <div className="relative aspect-[4/3] bg-cream">
               <Image
-                src={roomIconAssets.bed.path}
-                alt=""
-                aria-hidden="true"
-                width={roomIconAssets.bed.width}
-                height={roomIconAssets.bed.height}
-                className="mt-0.5 h-5 w-auto shrink-0"
+                src={photo.path}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, 300px"
+                className="object-cover"
+                style={{ objectPosition: photo.position }}
               />
-              <span>{category.bedConfiguration}</span>
-            </dd>
-          </div>
-          <div className="border-b border-ink/10 pb-4">
-            <dt className="text-stone">Occupancy details</dt>
-            <dd className="mt-1 font-semibold text-ink">{category.occupancy}</dd>
-          </div>
-          {category.confirmationNote && (
-            <div>
-              <dt className="text-stone">Owner confirmation required</dt>
-              <dd className="mt-1 font-semibold text-ink">{category.confirmationNote}</dd>
             </div>
-          )}
-        </dl>
-        {category.gallery.length > 0 && (
-          <div className="mt-6">
-            <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-ink">
-              More room photographs
-            </h4>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {category.gallery.map((photo) => (
-                <figure key={photo.path} className="overflow-hidden rounded-[10px]">
-                  <div className="relative aspect-[4/3] bg-cream">
-                    <Image
-                      src={photo.path}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 300px"
-                      className="object-cover"
-                      style={{ objectPosition: photo.position }}
-                    />
-                  </div>
-                  <figcaption className="bg-cream px-3 py-2 text-xs leading-5 text-stone">
-                    {photo.alt}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        )}
+            <figcaption className="bg-cream px-3 py-2 text-xs leading-5 text-stone">
+              {photo.alt}
+            </figcaption>
+          </figure>
+        ))}
       </div>
     );
   }
@@ -84,11 +50,6 @@ export function RoomDetailTemplate({
           className="object-cover"
           style={{ objectPosition: category.image.position }}
         />
-        {category.image.photographyStatus === "reference" && (
-          <p className="absolute inset-x-0 bottom-0 bg-ink/80 px-3 py-2 text-center text-[10px] font-semibold text-white">
-            Reference image — not verified lodge photography
-          </p>
-        )}
       </div>
 
       <div>
@@ -96,13 +57,11 @@ export function RoomDetailTemplate({
           Room category
         </p>
         <h2 className="mt-3 font-serif text-4xl text-ink">{category.title}</h2>
-        <p className="mt-5 text-base leading-7 text-stone">{category.description}</p>
+        {category.description ? (
+          <p className="mt-5 text-base leading-7 text-stone">{category.description}</p>
+        ) : null}
 
         <dl className="mt-7 grid gap-4 text-sm">
-          <div className="border-b border-ink/10 pb-4">
-            <dt className="text-stone">Occupancy</dt>
-            <dd className="mt-1 font-semibold text-ink">{category.occupancy}</dd>
-          </div>
           <div className="border-b border-ink/10 pb-4">
             <dt className="text-stone">Bed configuration</dt>
             <dd className="mt-2 flex items-start gap-2 font-semibold text-ink">
@@ -117,6 +76,12 @@ export function RoomDetailTemplate({
               <span>{category.bedConfiguration}</span>
             </dd>
           </div>
+          <div className="border-b border-ink/10 pb-4">
+            <dt className="text-stone">Room amenities</dt>
+            <dd>
+              <RoomAmenities />
+            </dd>
+          </div>
           <div>
             <dt className="text-stone">Rates</dt>
             <dd className="mt-1 grid gap-2 font-semibold text-ink">
@@ -129,12 +94,6 @@ export function RoomDetailTemplate({
             </dd>
           </div>
         </dl>
-
-        {category.confirmationNote && (
-          <p className="mt-6 border-l-2 border-gold pl-4 text-sm leading-6 text-stone">
-            {category.confirmationNote}
-          </p>
-        )}
 
         <a
           href="#stay-enquiry"

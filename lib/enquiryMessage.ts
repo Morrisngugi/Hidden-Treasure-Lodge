@@ -91,7 +91,7 @@ export function generateEnquiryMessage(details: EnquiryMessageDetails) {
       ? [`Additional requests: ${additionalRequests}`]
       : []),
     "",
-    "This accommodation total is per night, not the full stay cost or final booking cost.",
+    "This is the per-night accommodation total for all rooms, not the full cost of the stay.",
     "",
     "Please confirm availability and advise on the next steps.",
     "",
