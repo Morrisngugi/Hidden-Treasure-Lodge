@@ -2,9 +2,11 @@ import Image from "next/image";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ImageCard } from "@/components/ImageCard";
+import { NatureSection } from "@/components/NatureSection";
 import { RoomCategoryCard } from "@/components/RoomCategoryCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { StayEnquiryForm } from "@/components/StayEnquiryForm";
+import { TrustBuildingSection } from "@/components/TrustBuildingSection";
 import { galleryAssets, imageAssets } from "@/lib/images";
 import { roomCategories } from "@/lib/roomCategories";
 
@@ -30,9 +32,6 @@ export default function HomePage() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/25 to-ink/75" />
           <div className="relative z-10 mx-auto w-full max-w-[1060px] px-5 pb-16 pt-32 text-center sm:px-8">
-            <p className="mx-auto mb-6 w-fit bg-gold px-5 py-2 text-[10px] font-bold uppercase tracking-[0.28em] text-ink">
-              Temporary visual reference · Nature & waterfall identity pending confirmation
-            </p>
             <h1
               id="hero-title"
               className="font-serif text-[clamp(3.2rem,8vw,7.5rem)] font-normal leading-[0.94] text-white"
@@ -42,8 +41,7 @@ export default function HomePage() {
               Meets Nature
             </h1>
             <p className="mx-auto mt-7 max-w-2xl text-base leading-7 text-white/90 sm:text-lg">
-              A nature-led stay shaped by comfort and calm. The waterfall setting and property
-              details require owner confirmation.
+              A nature-led stay shaped by comfort, calm and thoughtful hospitality.
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
               <a
@@ -147,58 +145,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section
-          id="location"
-          aria-labelledby="location-title"
-          className="scroll-mt-24 bg-ink px-5 py-20 text-white sm:px-8 sm:py-28"
-        >
-          <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[1fr_0.9fr] lg:items-center">
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-gold">
-                Location & natural surroundings
-              </p>
-              <h2
-                id="location-title"
-                className="mt-5 max-w-2xl font-serif text-4xl leading-[1.05] text-white sm:text-6xl"
-              >
-                Set within nature, with a waterfall identity to confirm.
-              </h2>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-white/70">
-                The existing lodge website references a nature-led setting near a waterfall.
-                These details remain provisional until the owner confirms them.
-              </p>
-            </div>
-
-            <div className="rounded-[16px] border border-white/15 bg-white/[0.04] p-7 sm:p-9">
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
-                Existing location text · Owner confirmation required
-              </p>
-              <dl className="mt-6 grid gap-5 text-sm">
-                <div>
-                  <dt className="text-white/55">Area</dt>
-                  <dd className="mt-1 font-semibold text-white">Chuka, Tharaka Nithi, Kenya</dd>
-                </div>
-                <div>
-                  <dt className="text-white/55">Place</dt>
-                  <dd className="mt-1 font-semibold text-white">
-                    Giampampo — approximately 2 km past Chuka University
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-white/55">Route</dt>
-                  <dd className="mt-1 font-semibold text-white">Nairobi–Meru Highway</dd>
-                </div>
-                <div>
-                  <dt className="text-white/55">Natural identity</dt>
-                  <dd className="mt-1 font-semibold text-white">Tungu Falls / waterfall setting</dd>
-                </div>
-              </dl>
-              <p className="mt-7 border-t border-white/10 pt-5 text-sm leading-6 text-white/65">
-                Exact directions, map coordinates and map embed details are pending owner confirmation.
-              </p>
-            </div>
-          </div>
-        </section>
+        <NatureSection />
 
         <StayEnquiryForm />
 
@@ -239,13 +186,13 @@ export default function HomePage() {
             <div className="mt-14 grid gap-6 md:grid-cols-2">
               <ImageCard
                 asset={imageAssets.conference}
-                title="Conference hall"
-                description="A modern meeting environment arranged for a structured session."
+                title="Meetings & conferences"
+                description="A modern meeting environment for conferences and structured sessions."
               />
               <ImageCard
                 asset={imageAssets.gardenEvents}
-                title="Garden events"
-                description="A formal garden setting arranged for a ceremony."
+                title="Weddings & celebrations"
+                description="A garden setting for ceremonies and celebrations. Details pending owner confirmation."
               />
             </div>
             <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-6 text-stone">
@@ -266,17 +213,19 @@ export default function HomePage() {
             <div className="mt-14 grid gap-6 lg:grid-cols-12">
               <div className="relative min-h-[520px] overflow-hidden rounded-[16px] lg:col-span-7">
                 <Image
-                  src={imageAssets.ziplining.path}
-                  alt={imageAssets.ziplining.alt}
+                  src={imageAssets.hero.path}
+                  alt="Forest and mountain landscape with a river"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-8">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-gold">Adventure</p>
-                  <h3 className="mt-3 font-serif text-4xl text-white">Ziplining</h3>
-                  <p className="mt-2 text-sm text-white/75">A dynamic forest experience.</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-gold">Nature</p>
+                  <h3 className="mt-3 font-serif text-4xl text-white">Natural surroundings</h3>
+                  <p className="mt-2 text-sm text-white/75">
+                    A nature-led setting awaiting verified lodge photography.
+                  </p>
                 </div>
               </div>
               <div className="grid gap-6 lg:col-span-5">
@@ -286,12 +235,17 @@ export default function HomePage() {
                   description="A pool and landscaped outdoor setting."
                   dark
                 />
-                <ImageCard
-                  asset={imageAssets.bonfire}
-                  title="Bonfire"
-                  description="An evening gathering around a fire."
-                  dark
-                />
+                <div className="rounded-[16px] border border-white/10 bg-white/[0.06] p-7">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+                    Outdoor experiences
+                  </p>
+                  <h3 className="mt-4 font-serif text-2xl text-white">
+                    Gardens, walks & nearby attractions
+                  </h3>
+                  <p className="mt-4 text-sm leading-6 text-white/65">
+                    Specific outdoor experiences and nearby attractions are pending owner confirmation.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -332,12 +286,14 @@ export default function HomePage() {
           </div>
         </section>
 
+        <TrustBuildingSection />
+
         <section id="gallery" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
           <div className="mx-auto max-w-[1320px]">
             <SectionHeading
               eyebrow="Gallery"
               title="The visual collection."
-              description="A curated design-stage gallery. Photographs shown are temporary visual references and are not confirmed to depict Hidden Treasure Lodge."
+              description="A curated visual collection of spaces and experiences."
               centered
             />
             <div className="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3">
@@ -356,7 +312,7 @@ export default function HomePage() {
                     className="object-cover transition duration-500 hover:scale-[1.04]"
                   />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-ink/75 px-4 py-3 text-xs text-white">
-                    {asset.category} · Temporary visual reference
+                    {asset.category}
                   </figcaption>
                 </figure>
               ))}

@@ -36,7 +36,7 @@ export const imageAssets = {
   hero: {
     path: publicAssetPath("/images/Nature View.jpg"),
     category: "Nature View",
-    alt: "Temporary landscape visual reference: forested mountain ridges and a river.",
+    alt: "Forest and mountain landscape with a river.",
     placement: "Homepage hero",
     position: "center",
     temporaryStatus: "unconfirmed temporary reference",

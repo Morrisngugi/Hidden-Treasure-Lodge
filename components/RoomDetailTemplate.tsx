@@ -1,0 +1,85 @@
+import Image from "next/image";
+import type { RoomCategory } from "@/lib/roomCategories";
+
+type RoomDetailTemplateProps = {
+  category: RoomCategory;
+  compact?: boolean;
+};
+
+export function RoomDetailTemplate({
+  category,
+  compact = false,
+}: RoomDetailTemplateProps) {
+  if (compact) {
+    return (
+      <div>
+        <dl className="grid gap-4 text-sm">
+          <div className="border-b border-ink/10 pb-4">
+            <dt className="text-stone">Occupancy</dt>
+            <dd className="mt-1 font-semibold text-ink">{category.occupancy}</dd>
+          </div>
+          <div className="border-b border-ink/10 pb-4">
+            <dt className="text-stone">Amenities</dt>
+            <dd className="mt-1 font-semibold text-ink">{category.amenities}</dd>
+          </div>
+          <div>
+            <dt className="text-stone">Rates</dt>
+            <dd className="mt-1 font-semibold text-ink">Pending owner confirmation</dd>
+          </div>
+        </dl>
+        <p className="mt-6 border-l-2 border-gold pl-4 text-sm leading-6 text-stone">
+          {category.confirmationNote}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <article className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-cream">
+        <Image
+          src={category.image.path}
+          alt={category.image.alt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 60vw"
+          className="object-cover"
+          style={{ objectPosition: category.image.position }}
+        />
+      </div>
+
+      <div>
+        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+          Room category
+        </p>
+        <h2 className="mt-3 font-serif text-4xl text-ink">{category.title}</h2>
+        <p className="mt-5 text-base leading-7 text-stone">{category.description}</p>
+
+        <dl className="mt-7 grid gap-4 text-sm">
+          <div className="border-b border-ink/10 pb-4">
+            <dt className="text-stone">Occupancy</dt>
+            <dd className="mt-1 font-semibold text-ink">{category.occupancy}</dd>
+          </div>
+          <div className="border-b border-ink/10 pb-4">
+            <dt className="text-stone">Amenities</dt>
+            <dd className="mt-1 font-semibold text-ink">{category.amenities}</dd>
+          </div>
+          <div>
+            <dt className="text-stone">Rates</dt>
+            <dd className="mt-1 font-semibold text-ink">Pending owner confirmation</dd>
+          </div>
+        </dl>
+
+        <p className="mt-6 border-l-2 border-gold pl-4 text-sm leading-6 text-stone">
+          {category.confirmationNote}
+        </p>
+
+        <a
+          href="#stay-enquiry"
+          className="mt-8 inline-flex rounded-[10px] bg-ink px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-stone"
+        >
+          Enquire About This Room
+        </a>
+      </div>
+    </article>
+  );
+}

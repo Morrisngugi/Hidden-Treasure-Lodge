@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { RoomCategory } from "@/lib/roomCategories";
+import { RoomDetailTemplate } from "@/components/RoomDetailTemplate";
 
 type RoomCategoryCardProps = {
   category: RoomCategory;
@@ -17,9 +18,6 @@ export function RoomCategoryCard({ category }: RoomCategoryCardProps) {
           className="object-cover"
           style={{ objectPosition: category.image.position }}
         />
-        <span className="absolute left-4 top-4 rounded-[4px] bg-ink/75 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-white">
-          Temporary visual reference
-        </span>
       </div>
 
       <div className="p-7">
@@ -27,30 +25,24 @@ export function RoomCategoryCard({ category }: RoomCategoryCardProps) {
           Room category
         </p>
         <h3 className="mt-3 font-serif text-3xl text-ink">{category.title}</h3>
+        <p className="mt-4 text-sm leading-6 text-stone">{category.description}</p>
 
-        <div className="mt-5 border-l-2 border-gold pl-4">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink">
-            Owner confirmation required
-          </p>
-          <p className="mt-2 text-sm leading-6 text-stone">
-            {category.confirmationNote}
-          </p>
-        </div>
+        <details className="mt-6 border-t border-ink/10 pt-5">
+          <summary className="cursor-pointer text-xs font-bold uppercase tracking-[0.16em] text-ink">
+            View Details
+          </summary>
+          <div className="mt-5">
+            <RoomDetailTemplate category={category} compact />
+          </div>
+        </details>
 
-        <dl className="mt-6 grid gap-3 text-sm">
-          <div className="flex items-center justify-between gap-4 border-b border-ink/10 pb-3">
-            <dt className="text-stone">Bed & occupancy</dt>
-            <dd className="text-right font-semibold text-ink">Pending confirmation</dd>
-          </div>
-          <div className="flex items-center justify-between gap-4 border-b border-ink/10 pb-3">
-            <dt className="text-stone">Amenities</dt>
-            <dd className="text-right font-semibold text-ink">Pending confirmation</dd>
-          </div>
-          <div className="flex items-center justify-between gap-4">
-            <dt className="text-stone">Rates</dt>
-            <dd className="text-right font-semibold text-ink">Pending confirmation</dd>
-          </div>
-        </dl>
+        <a
+          href="#stay-enquiry"
+          aria-label={`Enquire about ${category.title}`}
+          className="mt-6 inline-flex rounded-[10px] border-2 border-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:bg-gold"
+        >
+          Enquire About This Room
+        </a>
       </div>
     </article>
   );

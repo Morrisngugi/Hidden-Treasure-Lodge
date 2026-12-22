@@ -21,6 +21,8 @@ export function Footer() {
             <a href="#events" className="text-white/75 hover:text-gold">Meetings & Events</a>
             <a href="#experiences" className="text-white/75 hover:text-gold">Experiences</a>
             <a href="#wellness" className="text-white/75 hover:text-gold">Wellness</a>
+            <a href="#location" className="text-white/75 hover:text-gold">Location</a>
+            <a href="#trust" className="text-white/75 hover:text-gold">Trust & planning</a>
             <a href="#gallery" className="text-white/75 hover:text-gold">Gallery</a>
           </nav>
         </div>
@@ -32,9 +34,12 @@ export function Footer() {
           <p className="mt-5 text-sm leading-6 text-white/65">
             Contact details and reservation instructions are pending owner confirmation.
           </p>
-          <p className="mt-5 inline-flex rounded-[8px] bg-gold px-5 py-3 text-sm font-bold text-ink">
+          <a
+            href="#stay-enquiry"
+            className="mt-5 inline-flex rounded-[8px] bg-gold px-5 py-3 text-sm font-bold text-ink"
+          >
             Reservation enquiry
-          </p>
+          </a>
         </div>
       </div>
 

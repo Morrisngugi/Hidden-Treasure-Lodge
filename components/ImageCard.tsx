@@ -40,9 +40,6 @@ export function ImageCard({
           style={{ objectPosition: asset.position }}
           priority={priority}
         />
-        <span className="absolute left-4 top-4 rounded-[4px] bg-ink/75 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-white">
-          Temporary visual reference
-        </span>
       </div>
       <div className="p-7">
         <h3 className={`font-serif text-2xl ${dark ? "text-white" : "text-ink"}`}>
