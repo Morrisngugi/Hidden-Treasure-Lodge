@@ -29,7 +29,7 @@ export const roomCategories = [
     gallery: [],
     description:
       "The Cottages have two bedrooms and one bathroom. A separate room has a set table, microwave, fridge and a sink for cleaning utensils.",
-    bedConfiguration: "Two Queen beds, one in each bedroom.",
+    bedConfiguration: "Two Queen beds.",
     rates: [
       {
         id: "cottages-5-persons",

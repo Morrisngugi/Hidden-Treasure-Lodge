@@ -6,8 +6,6 @@ export type FacilityIconName =
   | "lift"
   | "pool"
   | "parking"
-  | "airConditioning"
-  | "premiumTvChannels"
   | "television"
   | "towels"
   | "bottledWater"
@@ -32,8 +30,6 @@ const facilityGroups: FacilityGroup[] = [
   {
     title: "Additional amenities",
     items: [
-      { label: "Air conditioning", icon: "airConditioning" },
-      { label: "Premium TV channels", icon: "premiumTvChannels" },
       { label: "Towels", icon: "towels" },
       { label: "Bottled water", icon: "bottledWater" },
       { label: "Non-smoking rooms", icon: "nonSmoking" },
@@ -85,42 +81,6 @@ export function FacilityIcon({ name }: { name: FacilityIconName }) {
         height={roomIconAssets.lift.height}
         className="h-5 w-auto object-contain"
       />
-    );
-  }
-
-  if (name === "airConditioning") {
-    return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="h-5 w-5"
-      >
-        <rect x="3.5" y="4.5" width="17" height="10" rx="2" />
-        <path d="M7 8h10M7 11h10M8 18l-1 2m5-2v2m5-2 1 2" />
-      </svg>
-    );
-  }
-
-  if (name === "premiumTvChannels") {
-    return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="h-5 w-5"
-      >
-        <rect x="3.5" y="5" width="17" height="12" rx="1.5" />
-        <path d="m8 2 4 3 4-3m-4 15v4m-4 0h8m0-12 .5 1.2 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5L12 9Z" />
-      </svg>
     );
   }
 
