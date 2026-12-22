@@ -1,5 +1,8 @@
 import Image from "next/image";
-import type { RoomCategory } from "@/lib/roomCategories";
+import {
+  formatGuestCapacity,
+  type RoomCategory,
+} from "@/lib/roomCategories";
 import { RoomDetailTemplate } from "@/components/RoomDetailTemplate";
 
 type RoomCategoryCardProps = {
@@ -36,7 +39,10 @@ export function RoomCategoryCard({ category }: RoomCategoryCardProps) {
               <div>
                 <p className="text-sm font-semibold text-ink">{rate.label}</p>
                 <p className="mt-1 text-sm text-stone">
-                  <span className="font-bold text-ink">KSh {rate.amount}</span> per night
+                  <span className="font-bold text-ink">KSh {rate.amount}</span> per room per night
+                </p>
+                <p className="mt-1 text-xs text-stone">
+                  Maximum {formatGuestCapacity(rate.maxGuestsPerRoom)} per room
                 </p>
               </div>
               <a

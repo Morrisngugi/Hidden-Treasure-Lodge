@@ -4,6 +4,7 @@ export type RoomRateOption = {
   id: string;
   label: string;
   amount: string;
+  maxGuestsPerRoom: number;
 };
 
 export type RoomCategory = {
@@ -17,6 +18,10 @@ export type RoomCategory = {
   rates: RoomRateOption[];
 };
 
+export function formatGuestCapacity(guestCount: number) {
+  return `${guestCount} ${guestCount === 1 ? "guest" : "guests"}`;
+}
+
 export const roomCategories = [
   {
     id: "cottages",
@@ -29,8 +34,18 @@ export const roomCategories = [
     confirmationNote:
       "Cottage bed arrangements, facilities and further details have not been confirmed.",
     rates: [
-      { id: "cottages-5-persons", label: "5 Persons", amount: "10,500" },
-      { id: "cottages-up-to-4-persons", label: "Up to 4 Persons", amount: "10,000" },
+      {
+        id: "cottages-5-persons",
+        label: "5 Persons",
+        amount: "10,500",
+        maxGuestsPerRoom: 5,
+      },
+      {
+        id: "cottages-up-to-4-persons",
+        label: "Up to 4 Persons",
+        amount: "10,000",
+        maxGuestsPerRoom: 4,
+      },
     ],
   },
   {
@@ -46,7 +61,12 @@ export const roomCategories = [
     confirmationNote:
       "Room details and current amenity availability require lodge confirmation.",
     rates: [
-      { id: "deluxe-single-occupancy", label: "Single-Occupancy", amount: "4,000" },
+      {
+        id: "deluxe-single-occupancy",
+        label: "Single-Occupancy",
+        amount: "4,000",
+        maxGuestsPerRoom: 1,
+      },
     ],
   },
   {
@@ -62,12 +82,23 @@ export const roomCategories = [
     confirmationNote:
       "The existing website conflicts on bed configuration (two Queen beds versus two single beds).",
     rates: [
-      { id: "executive-3-persons", label: "3 Persons", amount: "6,500" },
-      { id: "executive-4-persons", label: "4 Persons", amount: "7,000" },
+      {
+        id: "executive-3-persons",
+        label: "3 Persons",
+        amount: "6,500",
+        maxGuestsPerRoom: 3,
+      },
+      {
+        id: "executive-4-persons",
+        label: "4 Persons",
+        amount: "7,000",
+        maxGuestsPerRoom: 4,
+      },
       {
         id: "executive-double-single-occupancy",
         label: "Double/Single-Occupancy",
         amount: "6,000",
+        maxGuestsPerRoom: 2,
       },
     ],
   },
@@ -83,6 +114,13 @@ export const roomCategories = [
       "The existing room listing includes free Wi-Fi, lift access, swimming pool, air conditioning, parking and television. Confirm current availability.",
     confirmationNote:
       "Room details and current amenity availability require lodge confirmation.",
-    rates: [{ id: "standard", label: "Standard", amount: "3,000" }],
+    rates: [
+      {
+        id: "standard",
+        label: "Standard",
+        amount: "3,000",
+        maxGuestsPerRoom: 2,
+      },
+    ],
   },
 ] satisfies RoomCategory[];

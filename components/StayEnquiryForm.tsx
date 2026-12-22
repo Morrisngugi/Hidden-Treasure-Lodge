@@ -8,10 +8,11 @@ import {
 } from "react";
 import { enquiryContacts } from "@/lib/enquiryContacts";
 import {
+  calculateTotalAccommodationPerNight,
   calculateNumberOfNights,
   createEnquiryContactLinks,
 } from "@/lib/enquiryMessage";
-import { roomCategories } from "@/lib/roomCategories";
+import { formatGuestCapacity, roomCategories } from "@/lib/roomCategories";
 
 const roomOptions = roomCategories.flatMap((category) =>
   category.rates.map((rate) => ({
@@ -48,7 +49,8 @@ function isValidEmail(email: string) {
 
 function getIncompleteStep(
   values: FormValues,
-  hasSelectedRate: boolean,
+  selectedRate: (typeof roomOptions)[number] | undefined,
+  roomsRequested: string,
   numberOfNights: number | null,
 ) {
   const guestCount = Number(values.guests);
@@ -56,12 +58,22 @@ function getIncompleteStep(
     !values.checkIn ||
     !values.checkOut ||
     numberOfNights === null ||
-    !Number.isInteger(guestCount) ||
+    !Number.isSafeInteger(guestCount) ||
     guestCount < 1
   ) {
     return 1;
   }
-  if (!hasSelectedRate) return 2;
+  if (!selectedRate) return 2;
+  const requestedRoomCount = Number(roomsRequested);
+  const minimumRoomsRequired = Math.ceil(
+    guestCount / selectedRate.maxGuestsPerRoom,
+  );
+  if (
+    !Number.isSafeInteger(requestedRoomCount) ||
+    requestedRoomCount < minimumRoomsRequired
+  ) {
+    return 1;
+  }
   if (!values.name.trim() || !isValidEmail(values.email)) return 3;
   return null;
 }
@@ -69,6 +81,7 @@ function getIncompleteStep(
 export function StayEnquiryForm() {
   const [step, setStep] = useState(1);
   const [values, setValues] = useState(initialValues);
+  const [roomsRequested, setRoomsRequested] = useState("1");
   const [rateMessage, setRateMessage] = useState("");
   const [validationMessage, setValidationMessage] = useState("");
 
@@ -89,6 +102,9 @@ export function StayEnquiryForm() {
 
   function updateValue(field: keyof FormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
+    if (field === "guests" || field === "rateOptionId") {
+      setRoomsRequested("1");
+    }
     setValidationMessage("");
     if (field === "rateOptionId") setRateMessage("");
   }
@@ -105,6 +121,25 @@ export function StayEnquiryForm() {
     if (step === 2 && !selectedRate) {
       setValidationMessage("Select an accommodation option to continue.");
       return;
+    }
+
+    if (step === 2 && selectedRate) {
+      const guestCount = Number(values.guests);
+      const minimumRoomsRequired = Math.ceil(
+        guestCount / selectedRate.maxGuestsPerRoom,
+      );
+      const requestedRoomCount = Number(roomsRequested);
+
+      if (
+        !Number.isSafeInteger(requestedRoomCount) ||
+        requestedRoomCount < minimumRoomsRequired
+      ) {
+        setStep(1);
+        setValidationMessage(
+          `This option accommodates up to ${formatGuestCapacity(selectedRate.maxGuestsPerRoom)} per room. For ${guestCount} guests, request at least ${minimumRoomsRequired} rooms or adjust the guest count to continue.`,
+        );
+        return;
+      }
     }
 
     if (step === 3 && (!values.name.trim() || !isValidEmail(values.email))) {
@@ -128,13 +163,27 @@ export function StayEnquiryForm() {
     values.checkIn,
     values.checkOut,
   );
+  const guestCount = Number(values.guests);
+  const requestedRoomCount = Number(roomsRequested);
+  const minimumRoomsRequired =
+    selectedRate && Number.isSafeInteger(guestCount) && guestCount >= 1
+      ? Math.ceil(guestCount / selectedRate.maxGuestsPerRoom)
+      : null;
+  const isRoomCountBelowMinimum =
+    minimumRoomsRequired !== null &&
+    (!Number.isSafeInteger(requestedRoomCount) ||
+      requestedRoomCount < minimumRoomsRequired);
   const incompleteStep = getIncompleteStep(
     values,
-    Boolean(selectedRate),
+    selectedRate,
+    roomsRequested,
     numberOfNights,
   );
   const contactLinks =
-    incompleteStep === null && selectedRate && numberOfNights !== null
+    incompleteStep === null &&
+    selectedRate &&
+    numberOfNights !== null &&
+    minimumRoomsRequired !== null
       ? createEnquiryContactLinks({
           guestName: values.name,
           phone: values.phone,
@@ -142,10 +191,12 @@ export function StayEnquiryForm() {
           accommodation: selectedRate.categoryTitle,
           selectedOption: selectedRate.label,
           rateAmount: selectedRate.amount,
+          maxGuestsPerRoom: selectedRate.maxGuestsPerRoom,
           checkIn: values.checkIn,
           checkOut: values.checkOut,
           numberOfNights,
-          guests: values.guests,
+          guests: guestCount,
+          numberOfRooms: requestedRoomCount,
           additionalRequests: values.additionalRequests,
         })
       : null;
@@ -254,12 +305,75 @@ export function StayEnquiryForm() {
                   name="guests"
                   type="number"
                   min="1"
+                  step="1"
                   required
                   value={values.guests}
                   onChange={(event) => updateValue("guests", event.target.value)}
+                  aria-describedby={
+                    selectedRate && minimumRoomsRequired !== null
+                      ? "occupancy-guidance"
+                      : undefined
+                  }
                   className="mt-2 w-full rounded-[8px] border border-ink/20 px-4 py-3 text-base font-normal text-ink"
                 />
               </label>
+              {selectedRate && minimumRoomsRequired !== null ? (
+                <div className="mt-4 rounded-[10px] border border-gold/50 bg-cream p-4">
+                  {minimumRoomsRequired > 1 ? (
+                    <p
+                      id="occupancy-guidance"
+                      role="alert"
+                      className="text-sm leading-6 text-ink"
+                    >
+                      This accommodation option accommodates a maximum of{" "}
+                      <strong>
+                        {formatGuestCapacity(selectedRate.maxGuestsPerRoom)} per room
+                      </strong>
+                      You have selected <strong>{guestCount} guests</strong>; request at
+                      least <strong>{minimumRoomsRequired} rooms</strong>, or adjust the
+                      guest number above.
+                    </p>
+                  ) : (
+                    <p
+                      id="occupancy-guidance"
+                      className="text-sm leading-6 text-ink"
+                    >
+                      This option accommodates up to{" "}
+                      {formatGuestCapacity(selectedRate.maxGuestsPerRoom)} per room.
+                    </p>
+                  )}
+                  <label className="mt-4 block text-sm font-semibold text-ink">
+                    Number of rooms requested
+                    <input
+                      name="rooms-requested"
+                      type="number"
+                      min="1"
+                      step="1"
+                      required
+                      value={roomsRequested}
+                      onChange={(event) => {
+                        setRoomsRequested(event.target.value);
+                        setValidationMessage("");
+                      }}
+                      aria-describedby="occupancy-guidance"
+                      aria-invalid={isRoomCountBelowMinimum || undefined}
+                      className="mt-2 w-full rounded-[8px] border border-ink/20 px-4 py-3 text-base font-normal text-ink"
+                    />
+                  </label>
+                  {minimumRoomsRequired > 1 &&
+                  isRoomCountBelowMinimum ? (
+                    <p className="mt-3 text-sm font-semibold text-ink">
+                      Enter at least {minimumRoomsRequired} rooms to accommodate{" "}
+                      {guestCount} guests.
+                    </p>
+                  ) : minimumRoomsRequired > 1 ? (
+                    <p className="mt-3 text-sm text-stone">
+                      Your request for {requestedRoomCount} rooms meets the minimum
+                      allocation for {guestCount} guests.
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
               {rateMessage ? (
                 <p role="alert" className="mt-5 text-sm font-semibold text-ink">
                   {rateMessage}
@@ -268,7 +382,8 @@ export function StayEnquiryForm() {
               {selectedRate ? (
                 <p className="mt-5 rounded-[10px] border border-gold/50 bg-cream p-4 text-sm leading-6 text-ink">
                   Selected option: {selectedRate.categoryTitle} · {selectedRate.label} · KSh{" "}
-                  {selectedRate.amount} per night. It will be preselected in the next step.
+                  {selectedRate.amount} per room per night · maximum{" "}
+                  {formatGuestCapacity(selectedRate.maxGuestsPerRoom)} per room.
                 </p>
               ) : null}
             </div>
@@ -308,12 +423,28 @@ export function StayEnquiryForm() {
                         {option.categoryTitle} · {option.label}
                       </span>
                       <span className="text-sm text-stone">
-                        KSh {option.amount} per night
+                        KSh {option.amount} per room per night · maximum{" "}
+                        {formatGuestCapacity(option.maxGuestsPerRoom)} per room
                       </span>
                     </span>
                   </label>
                 ))}
               </fieldset>
+              {selectedRate && minimumRoomsRequired !== null ? (
+                <p className="mt-5 rounded-[10px] border border-gold/50 bg-cream p-4 text-sm leading-6 text-ink">
+                  For {guestCount} guests, request at least {minimumRoomsRequired}{" "}
+                  {minimumRoomsRequired === 1 ? "room" : "rooms"} at this option’s
+                  capacity of {formatGuestCapacity(selectedRate.maxGuestsPerRoom)} per
+                  room. Current
+                  request:{" "}
+                  {Number.isSafeInteger(requestedRoomCount)
+                    ? `${requestedRoomCount} ${
+                        requestedRoomCount === 1 ? "room" : "rooms"
+                      }`
+                    : "not set"}
+                  .
+                </p>
+              ) : null}
               <p className="mt-5 text-sm leading-6 text-stone">
                 This is a preference only; it does not check live availability or confirm a booking.
               </p>
@@ -407,8 +538,40 @@ export function StayEnquiryForm() {
                   <dt className="text-stone">Accommodation option and rate</dt>
                   <dd className="mt-1 font-semibold text-ink">
                     {selectedRate
-                      ? `${selectedRate.categoryTitle} · ${selectedRate.label} · KSh ${selectedRate.amount} per night`
+                      ? `${selectedRate.categoryTitle} · ${selectedRate.label}`
                       : "No option selected"}
+                    {selectedRate ? (
+                      <>
+                        <span className="block">
+                          Rate per room: KSh {selectedRate.amount} per night
+                        </span>
+                        <span className="block">
+                          Maximum capacity:{" "}
+                          {formatGuestCapacity(selectedRate.maxGuestsPerRoom)} per room
+                        </span>
+                      </>
+                    ) : null}
+                  </dd>
+                </div>
+                <div className="border-b border-ink/10 pb-4">
+                  <dt className="text-stone">Number of rooms requested</dt>
+                  <dd className="mt-1 font-semibold text-ink">
+                    {Number.isSafeInteger(requestedRoomCount)
+                      ? requestedRoomCount
+                      : "Not provided"}
+                  </dd>
+                </div>
+                <div className="border-b border-ink/10 pb-4">
+                  <dt className="text-stone">
+                    Total accommodation cost per night
+                  </dt>
+                  <dd className="mt-1 font-semibold text-ink">
+                    {selectedRate && Number.isSafeInteger(requestedRoomCount)
+                      ? `KSh ${calculateTotalAccommodationPerNight(
+                          selectedRate.amount,
+                          requestedRoomCount,
+                        )}`
+                      : "Not available"}
                   </dd>
                 </div>
                 <div className="border-b border-ink/10 pb-4">
@@ -434,6 +597,10 @@ export function StayEnquiryForm() {
                   </div>
                 ) : null}
               </dl>
+              <p className="mt-5 text-xs leading-5 text-stone">
+                The accommodation total is per night for all requested rooms; it is not
+                the full stay cost or a final booking total.
+              </p>
               <div className="mt-6 rounded-[12px] border-l-2 border-gold bg-cream p-5">
                 <p className="text-sm leading-6 text-stone">
                   Choose a contact option to open this information as a draft. Nothing is sent

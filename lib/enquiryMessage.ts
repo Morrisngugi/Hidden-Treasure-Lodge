@@ -1,4 +1,5 @@
 import { enquiryContacts } from "@/lib/enquiryContacts";
+import { formatGuestCapacity } from "@/lib/roomCategories";
 
 export type EnquiryMessageDetails = {
   guestName: string;
@@ -7,12 +8,34 @@ export type EnquiryMessageDetails = {
   accommodation: string;
   selectedOption: string;
   rateAmount: string;
+  maxGuestsPerRoom: number;
   checkIn: string;
   checkOut: string;
   numberOfNights: number;
-  guests: string;
+  guests: number;
+  numberOfRooms: number;
   additionalRequests: string;
 };
+
+export function calculateTotalAccommodationPerNight(
+  rateAmount: string,
+  numberOfRooms: number,
+) {
+  const rateInKes = Number(rateAmount.replace(/,/g, ""));
+  if (
+    !Number.isSafeInteger(rateInKes) ||
+    rateInKes < 0 ||
+    !Number.isSafeInteger(numberOfRooms) ||
+    numberOfRooms < 1
+  ) {
+    throw new RangeError("A valid nightly rate and room count are required.");
+  }
+
+  const total = BigInt(rateInKes) * BigInt(numberOfRooms);
+  return new Intl.NumberFormat("en-KE", {
+    maximumFractionDigits: 0,
+  }).format(total);
+}
 
 function encodeUriComponent(value: string) {
   return encodeURIComponent(value).replace(/[!'()*]/g, (character) => {
@@ -55,15 +78,20 @@ export function generateEnquiryMessage(details: EnquiryMessageDetails) {
     "",
     `Accommodation: ${details.accommodation}`,
     `Selected option: ${details.selectedOption}`,
-    `Rate: KSh ${details.rateAmount} per night`,
+    `Rate per room: KSh ${details.rateAmount} per night`,
+    `Maximum capacity per room: ${formatGuestCapacity(details.maxGuestsPerRoom)}`,
     "",
     `Check-in: ${details.checkIn}`,
     `Check-out: ${details.checkOut}`,
     `Number of nights: ${details.numberOfNights}`,
     `Number of guests: ${details.guests}`,
+    `Number of rooms requested: ${details.numberOfRooms}`,
+    `Total accommodation cost per night across all rooms: KSh ${calculateTotalAccommodationPerNight(details.rateAmount, details.numberOfRooms)}`,
     ...(additionalRequests
       ? [`Additional requests: ${additionalRequests}`]
       : []),
+    "",
+    "This accommodation total is per night, not the full stay cost or final booking cost.",
     "",
     "Please confirm availability and advise on the next steps.",
     "",

@@ -1,5 +1,8 @@
 import Image from "next/image";
-import type { RoomCategory } from "@/lib/roomCategories";
+import {
+  formatGuestCapacity,
+  type RoomCategory,
+} from "@/lib/roomCategories";
 
 type RoomDetailTemplateProps = {
   category: RoomCategory;
@@ -68,7 +71,8 @@ export function RoomDetailTemplate({
             <dd className="mt-1 grid gap-2 font-semibold text-ink">
               {category.rates.map((rate) => (
                 <span key={rate.id}>
-                  {rate.label}: KSh {rate.amount} per night
+                  {rate.label}: KSh {rate.amount} per room per night · maximum{" "}
+                  {formatGuestCapacity(rate.maxGuestsPerRoom)} per room
                 </span>
               ))}
             </dd>
