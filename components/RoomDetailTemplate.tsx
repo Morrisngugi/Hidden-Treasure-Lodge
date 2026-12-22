@@ -36,10 +36,12 @@ export function RoomDetailTemplate({
             <dt className="text-stone">Occupancy details</dt>
             <dd className="mt-1 font-semibold text-ink">{category.occupancy}</dd>
           </div>
-          <div>
-            <dt className="text-stone">Owner confirmation required</dt>
-            <dd className="mt-1 font-semibold text-ink">{category.confirmationNote}</dd>
-          </div>
+          {category.confirmationNote && (
+            <div>
+              <dt className="text-stone">Owner confirmation required</dt>
+              <dd className="mt-1 font-semibold text-ink">{category.confirmationNote}</dd>
+            </div>
+          )}
         </dl>
         {category.gallery.length > 0 && (
           <div className="mt-6">
@@ -128,9 +130,11 @@ export function RoomDetailTemplate({
           </div>
         </dl>
 
-        <p className="mt-6 border-l-2 border-gold pl-4 text-sm leading-6 text-stone">
-          {category.confirmationNote}
-        </p>
+        {category.confirmationNote && (
+          <p className="mt-6 border-l-2 border-gold pl-4 text-sm leading-6 text-stone">
+            {category.confirmationNote}
+          </p>
+        )}
 
         <a
           href="#stay-enquiry"

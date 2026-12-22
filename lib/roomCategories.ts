@@ -15,7 +15,7 @@ export type RoomCategory = {
   description: string;
   occupancy: string;
   bedConfiguration: string;
-  confirmationNote: string;
+  confirmationNote?: string;
   rates: RoomRateOption[];
 };
 
@@ -30,11 +30,9 @@ export const roomCategories = [
     image: imageAssets.cottages,
     gallery: [],
     description:
-      "The legacy room pages describe Standard, Deluxe and Executive rooms but provide no cottage layout, bedding or facility details. Cottage information requires lodge confirmation.",
+      "The Cottages have two bedrooms, each with a Queen bed, and one bathroom. An additional room has a set table, microwave, fridge and a sink for cleaning utensils. There is no lift access to the Cottages.",
     occupancy: "Use the specific person-count option shown with each rate.",
-    bedConfiguration: "Not specified on the legacy room pages.",
-    confirmationNote:
-      "Cottage-specific layout, bedding and facilities were not provided on the legacy room pages; request current cottage details from the lodge.",
+    bedConfiguration: "Two Queen beds, one in each bedroom.",
     rates: [
       {
         id: "cottages-5-persons",
@@ -56,12 +54,12 @@ export const roomCategories = [
     image: imageAssets.deluxeRoom,
     gallery: [imageAssets.deluxeRoomBalcony],
     description:
-      "Legacy copy describes one King bed, one bedroom and bathroom, a balcony and in-room TV. It presents the balcony as a place to sit as the sun sets and positions the room for couples or business travellers. Confirm current details.",
+      "The lodge confirms one Queen bed. Legacy copy also describes one bedroom and bathroom, a balcony and in-room TV. It presents the balcony as a place to sit as the sun sets and positions the room for couples or business travellers. Confirm other current details.",
     occupancy:
       "The legacy page lists up to 2 guests. The Single-Occupancy rate option is configured for 1 guest per room.",
-    bedConfiguration: "One King bed, as listed on the legacy room page.",
+    bedConfiguration: "One Queen bed.",
     confirmationNote:
-      "Confirm that the legacy King-bed configuration and room layout reflect the current Deluxe inventory.",
+      "The Queen bed configuration is confirmed. Confirm whether the legacy room layout, bathroom, in-room TV and balcony details reflect the current Deluxe inventory.",
     rates: [
       {
         id: "deluxe-single-occupancy",

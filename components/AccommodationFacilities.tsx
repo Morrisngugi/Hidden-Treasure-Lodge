@@ -5,7 +5,6 @@ type FacilityIconName =
   | "wifi"
   | "lift"
   | "pool"
-  | "airConditioning"
   | "parking"
   | "television"
   | "towels"
@@ -13,7 +12,6 @@ type FacilityIconName =
   | "wakeUpCalls"
   | "nonSmoking"
   | "housekeeping"
-  | "premiumChannels"
   | "roomService";
 
 type FacilityGroup = {
@@ -26,9 +24,7 @@ const facilityGroups: FacilityGroup[] = [
     title: "Room amenities",
     items: [
       { label: "Wi-Fi", icon: "wifi" },
-      { label: "Air conditioning", icon: "airConditioning" },
       { label: "Television", icon: "television" },
-      { label: "Premium TV channels", icon: "premiumChannels" },
       { label: "Towels", icon: "towels" },
       { label: "Bottled water", icon: "bottledWater" },
       { label: "Non-smoking rooms", icon: "nonSmoking" },
@@ -97,12 +93,6 @@ function FacilityIcon({ name }: { name: FacilityIconName }) {
           <path d="M3 20c2.25-2 4.5-2 6.75 0s4.5 2 6.75 0 4.5-2 6.5 0" />
         </>
       )}
-      {name === "airConditioning" && (
-        <>
-          <rect x="3.5" y="4.5" width="17" height="8" rx="1.5" />
-          <path d="M4 9.5h16M8 16c-1 1-1 2 0 3m4-3c-1 1-1 2 0 3m4-3c-1 1-1 2 0 3" />
-        </>
-      )}
       {name === "parking" && (
         <>
           <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
@@ -145,13 +135,6 @@ function FacilityIcon({ name }: { name: FacilityIconName }) {
           <path d="m19 4 .5 1.5L21 6l-1.5.5L19 8l-.5-1.5L17 6l1.5-.5L19 4Z" />
         </>
       )}
-      {name === "premiumChannels" && (
-        <>
-          <rect x="3.5" y="5" width="17" height="12" rx="1.5" />
-          <path d="m8 2 4 3 4-3m-4 15v4m-4 0h8" />
-          <path d="m12 8 1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5L11 10l1-2Z" />
-        </>
-      )}
       {name === "roomService" && (
         <>
           <path d="M4 18h16M6 18a6 6 0 0 1 12 0m-6-6V9m-2 0a2 2 0 1 1 4 0" />
@@ -180,7 +163,7 @@ export function AccommodationFacilities() {
         </h3>
         <p className="mt-3 text-sm leading-6 text-stone">
           The lodge has confirmed the following room amenities, property facilities
-          and guest services.
+          and guest services. Cottages do not have lift access.
         </p>
       </div>
 
