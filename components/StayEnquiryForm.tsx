@@ -62,7 +62,7 @@ export function StayEnquiryForm() {
     <section
       id="stay-enquiry"
       aria-labelledby="stay-enquiry-title"
-      className="scroll-mt-24 bg-cream px-5 py-20 sm:px-8 sm:py-28"
+      className="bg-cream px-5 py-20 sm:px-8 sm:py-28"
     >
       <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>

@@ -6,7 +6,7 @@ export function NatureSection() {
     <section
       id="location"
       aria-labelledby="location-title"
-      className="scroll-mt-24 bg-ink px-5 py-20 text-white sm:px-8 sm:py-28"
+      className="bg-ink px-5 py-20 text-white sm:px-8 sm:py-28"
     >
       <div className="mx-auto max-w-[1320px]">
         <div className="grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:items-center">

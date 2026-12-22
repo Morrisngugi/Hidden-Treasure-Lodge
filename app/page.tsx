@@ -60,7 +60,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="welcome" className="scroll-mt-24 bg-cream px-5 py-20 sm:px-8 sm:py-28">
+        <section id="welcome" className="bg-cream px-5 py-20 sm:px-8 sm:py-28">
           <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div className="relative min-h-[440px] sm:min-h-[560px]">
               <div className="absolute left-0 top-0 h-[82%] w-[76%] overflow-hidden rounded-[18px] shadow-quiet">
@@ -112,7 +112,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="accommodation" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+        <section id="accommodation" className="px-5 py-20 sm:px-8 sm:py-28">
           <div className="mx-auto max-w-[1320px]">
             <SectionHeading
               eyebrow="Accommodation"
@@ -149,7 +149,7 @@ export default function HomePage() {
 
         <StayEnquiryForm />
 
-        <section id="dining" className="scroll-mt-24 bg-cream px-5 py-20 sm:px-8 sm:py-28">
+        <section id="dining" className="bg-cream px-5 py-20 sm:px-8 sm:py-28">
           <div className="mx-auto max-w-[1320px]">
             <SectionHeading
               eyebrow="Dining"
@@ -175,7 +175,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="events" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+        <section id="events" className="px-5 py-20 sm:px-8 sm:py-28">
           <div className="mx-auto max-w-[1320px]">
             <SectionHeading
               eyebrow="Meetings & Events"
@@ -201,7 +201,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="experiences" className="scroll-mt-24 bg-ink px-5 py-20 text-white sm:px-8 sm:py-28">
+        <section id="experiences" className="bg-ink px-5 py-20 text-white sm:px-8 sm:py-28">
           <div className="mx-auto max-w-[1320px]">
             <SectionHeading
               eyebrow="Experiences"
@@ -263,7 +263,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="wellness" className="scroll-mt-24 bg-cream px-5 py-20 sm:px-8 sm:py-28">
+        <section id="wellness" className="bg-cream px-5 py-20 sm:px-8 sm:py-28">
           <div className="mx-auto max-w-[1320px]">
             <SectionHeading
               eyebrow="Wellness"
@@ -288,7 +288,7 @@ export default function HomePage() {
 
         <TrustBuildingSection />
 
-        <section id="gallery" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+        <section id="gallery" className="px-5 py-20 sm:px-8 sm:py-28">
           <div className="mx-auto max-w-[1320px]">
             <SectionHeading
               eyebrow="Gallery"

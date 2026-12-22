@@ -26,7 +26,7 @@ export function TrustBuildingSection() {
     <section
       id="trust"
       aria-label="Trust and planning"
-      className="scroll-mt-24 bg-cream px-5 py-20 sm:px-8 sm:py-28"
+      className="bg-cream px-5 py-20 sm:px-8 sm:py-28"
     >
       <div className="mx-auto max-w-[1320px]">
         <div>
