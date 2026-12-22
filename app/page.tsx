@@ -197,11 +197,20 @@ export default function HomePage() {
             <div className="mt-14 grid gap-6 md:grid-cols-2">
               <ImageCard
                 asset={imageAssets.fineDining}
+                additionalAssets={[
+                  imageAssets.diningRoomRedSeating,
+                  imageAssets.diningRoomBlueSeating,
+                  imageAssets.diningBuffetChapati,
+                ]}
                 title="Fine dining"
                 description="Enjoy fine dining at Hidden Treasure Lodge."
               />
               <ImageCard
                 asset={imageAssets.clubHouse}
+                additionalAssets={[
+                  imageAssets.clubHouseDiningRoom,
+                  imageAssets.clubHouseBilliards,
+                ]}
                 title="Club house"
                 description="A comfortable lounge for time together."
               />

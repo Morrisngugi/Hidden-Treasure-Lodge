@@ -1,9 +1,11 @@
 import Image from "next/image";
+import { ImageCarousel } from "@/components/ImageCarousel";
 import type { ImageAsset } from "@/lib/images";
 import { PhotographyLabel } from "@/components/PhotographyLabel";
 
 type ImageCardProps = {
   asset: ImageAsset;
+  additionalAssets?: readonly ImageAsset[];
   title: string;
   description: string;
   priority?: boolean;
@@ -13,6 +15,7 @@ type ImageCardProps = {
 
 export function ImageCard({
   asset,
+  additionalAssets,
   title,
   description,
   priority = false,
@@ -32,16 +35,26 @@ export function ImageCard({
           aspect === "wide" ? "aspect-[16/10]" : "aspect-[4/3]"
         }`}
       >
-        <Image
-          src={asset.path}
-          alt={asset.alt}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition duration-500 hover:scale-[1.04]"
-          style={{ objectPosition: asset.position }}
-          priority={priority}
-        />
-        <PhotographyLabel asset={asset} />
+        {additionalAssets && additionalAssets.length > 0 ? (
+          <ImageCarousel
+            assets={[asset, ...additionalAssets]}
+            label={title}
+            priority={priority}
+          />
+        ) : (
+          <>
+            <Image
+              src={asset.path}
+              alt={asset.alt}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover transition duration-500 hover:scale-[1.04]"
+              style={{ objectPosition: asset.position }}
+              priority={priority}
+            />
+            <PhotographyLabel asset={asset} />
+          </>
+        )}
       </div>
       <div className="p-7">
         <h3 className={`font-serif text-2xl ${dark ? "text-white" : "text-ink"}`}>
