@@ -22,13 +22,13 @@ export default function HomePage() {
           className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-ink"
         >
           <Image
-            src={imageAssets.hero.path}
-            alt={imageAssets.hero.alt}
+            src={imageAssets.homeHero.path}
+            alt={imageAssets.homeHero.alt}
             fill
             priority
             sizes="100vw"
             className="object-cover"
-            style={{ objectPosition: imageAssets.hero.position }}
+            style={{ objectPosition: imageAssets.homeHero.position }}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/25 to-ink/75" />
           <div className="relative z-10 mx-auto w-full max-w-[1060px] px-5 pb-16 pt-32 text-center sm:px-8">

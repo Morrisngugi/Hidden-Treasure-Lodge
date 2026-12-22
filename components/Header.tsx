@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { publicAssetPath } from "@/lib/publicAssetPath";
 
 const navigation = [
@@ -22,6 +22,10 @@ export function Header() {
     window.addEventListener("scroll", updateHeader, { passive: true });
     return () => window.removeEventListener("scroll", updateHeader);
   }, []);
+
+  function closeMobileMenu(event: MouseEvent<HTMLAnchorElement>) {
+    event.currentTarget.closest("details")?.removeAttribute("open");
+  }
 
   return (
     <header
@@ -87,6 +91,7 @@ export function Header() {
                 <a
                   key={item.href}
                   href={item.href}
+                  onClick={closeMobileMenu}
                   className="border-b border-ink/10 py-4 text-base font-semibold text-ink"
                 >
                   {item.label}
@@ -94,6 +99,7 @@ export function Header() {
               ))}
               <a
                 href="#stay-enquiry"
+                onClick={closeMobileMenu}
                 className="mt-5 rounded-[8px] bg-gold px-5 py-4 text-center text-sm font-bold text-ink"
               >
                 Book Your Stay

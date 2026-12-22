@@ -12,7 +12,8 @@ export type ImageCategory =
   | "Massage & Sauna"
   | "Self-Catering Cottages"
   | "Ziplining"
-  | "Gym & Wellness Centre";
+  | "Gym & Wellness Centre"
+  | "Property Exterior";
 
 export type ImagePlacement =
   | "Homepage hero"
@@ -33,6 +34,14 @@ export type ImageAsset = {
 };
 
 export const imageAssets = {
+  homeHero: {
+    path: publicAssetPath("/images/Hero.jpg"),
+    category: "Property Exterior",
+    alt: "Hidden Treasure Lodge exterior building and landscaped grounds.",
+    placement: "Homepage hero",
+    position: "center",
+    temporaryStatus: "unconfirmed temporary reference",
+  },
   hero: {
     path: publicAssetPath("/images/Nature View.jpg"),
     category: "Nature View",

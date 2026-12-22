@@ -25,11 +25,11 @@ export function TrustBuildingSection() {
   return (
     <section
       id="trust"
-      aria-labelledby="trust-title"
+      aria-label="Trust and planning"
       className="scroll-mt-24 bg-cream px-5 py-20 sm:px-8 sm:py-28"
     >
       <div className="mx-auto max-w-[1320px]">
-        <div id="trust-title">
+        <div>
           <SectionHeading
             eyebrow="Trust & planning"
             title="Prepare to discover the lodge."
