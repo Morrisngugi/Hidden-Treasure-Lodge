@@ -25,6 +25,10 @@ export function ImageCarousel({ assets, label, priority }: ImageCarouselProps) {
   const [allowReducedMotionPlayback, setAllowReducedMotionPlayback] = useState(false);
   const activeAsset = assets[activeIndex];
   const previousAsset = previousIndex === null ? null : assets[previousIndex];
+  const nextAssetPath =
+    assets.length > 1
+      ? assets[(activeIndex + 1) % assets.length]?.path
+      : undefined;
   const playbackAllowed = !prefersReducedMotion || allowReducedMotionPlayback;
   const isAutoPlaying = isPlaying && playbackAllowed && !isHovered && !isFocused;
   const showSlide = useCallback(
@@ -54,6 +58,16 @@ export function ImageCarousel({ assets, label, priority }: ImageCarouselProps) {
     mediaQuery.addEventListener("change", updatePreference);
     return () => mediaQuery.removeEventListener("change", updatePreference);
   }, []);
+
+  useEffect(() => {
+    if (!nextAssetPath) {
+      return;
+    }
+
+    const preloadedImage = new window.Image();
+    preloadedImage.decoding = "async";
+    preloadedImage.src = nextAssetPath;
+  }, [nextAssetPath]);
 
   useEffect(() => {
     if (!isAutoPlaying || assets.length < 2) {
