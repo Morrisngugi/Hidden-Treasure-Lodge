@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ImageCard } from "@/components/ImageCard";
 import { NatureSection } from "@/components/NatureSection";
+import { AccommodationFacilities } from "@/components/AccommodationFacilities";
 import { RoomCategoryCard } from "@/components/RoomCategoryCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { StayEnquiryForm } from "@/components/StayEnquiryForm";
@@ -117,7 +118,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Accommodation"
               title="Comfort, with room to unwind."
-              description="Compare cottages, Deluxe, Executive and Standard options. Rates below are owner-supplied; room details from the existing lodge website require current confirmation."
+              description="Compare cottages, Deluxe, Executive and Standard options. Rates and per-option capacities are owner-supplied; room details needing confirmation are noted with each option."
               centered
             />
             <p className="mt-5 text-center text-sm text-stone">
@@ -128,22 +129,52 @@ export default function HomePage() {
                 <RoomCategoryCard key={category.id} category={category} />
               ))}
             </div>
-            <div className="mt-10 flex flex-col items-center justify-between gap-5 rounded-[16px] border border-ink/10 bg-cream p-6 sm:flex-row sm:p-8">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
-                  Stay enquiry
-                </p>
-                <p className="mt-2 max-w-xl text-sm leading-6 text-stone">
-                  The form prepares an email or WhatsApp draft. It does not check live
-                  availability or process payments.
-                </p>
-              </div>
-              <a
-                href="#stay-enquiry"
-                className="rounded-[10px] bg-ink px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-stone"
+            <div className="mt-10">
+              <AccommodationFacilities />
+            </div>
+            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+              <section
+                aria-labelledby="stay-times-heading"
+                className="rounded-[16px] border border-ink/10 bg-white p-6 sm:p-8"
               >
-                Enquire about a stay
-              </a>
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+                  Booking information
+                </p>
+                <h3 id="stay-times-heading" className="mt-3 font-serif text-2xl text-ink">
+                  Check-in & check-out
+                </h3>
+                <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
+                  <div>
+                    <dt className="text-stone">Check-in</dt>
+                    <dd className="mt-1 font-semibold text-ink">From 2:00 PM</dd>
+                  </div>
+                  <div>
+                    <dt className="text-stone">Standard check-out</dt>
+                    <dd className="mt-1 font-semibold text-ink">11:00 AM</dd>
+                  </div>
+                </dl>
+                <p className="mt-4 text-sm leading-6 text-stone">
+                  Guests whose check-in takes place after midnight may check out at
+                  1:00 PM. This exception does not apply to other late check-outs.
+                </p>
+              </section>
+              <div className="flex flex-col items-start justify-between gap-5 rounded-[16px] border border-ink/10 bg-cream p-6 sm:p-8">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+                    Stay enquiry
+                  </p>
+                  <p className="mt-2 max-w-xl text-sm leading-6 text-stone">
+                    The form prepares an email or WhatsApp draft. It does not check
+                    live availability or process payments.
+                  </p>
+                </div>
+                <a
+                  href="#stay-enquiry"
+                  className="rounded-[10px] bg-ink px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-stone"
+                >
+                  Enquire about a stay
+                </a>
+              </div>
             </div>
           </div>
         </section>

@@ -11,9 +11,10 @@ export type RoomCategory = {
   id: "cottages" | "deluxe" | "executive-suite" | "standard";
   title: string;
   image: ImageAsset;
+  gallery: ImageAsset[];
   description: string;
   occupancy: string;
-  amenities: string;
+  bedConfiguration: string;
   confirmationNote: string;
   rates: RoomRateOption[];
 };
@@ -27,12 +28,13 @@ export const roomCategories = [
     id: "cottages",
     title: "Cottages",
     image: imageAssets.cottages,
+    gallery: [],
     description:
-      "Owner-supplied nightly rates are shown below. Cottage descriptions, amenities and included facilities require confirmation.",
+      "The legacy room pages describe Standard, Deluxe and Executive rooms but provide no cottage layout, bedding or facility details. Cottage information requires lodge confirmation.",
     occupancy: "Use the specific person-count option shown with each rate.",
-    amenities: "Pending owner confirmation.",
+    bedConfiguration: "Not specified on the legacy room pages.",
     confirmationNote:
-      "Cottage bed arrangements, facilities and further details have not been confirmed.",
+      "Cottage-specific layout, bedding and facilities were not provided on the legacy room pages; request current cottage details from the lodge.",
     rates: [
       {
         id: "cottages-5-persons",
@@ -51,15 +53,15 @@ export const roomCategories = [
   {
     id: "deluxe",
     title: "Deluxe Room",
-    image: imageAssets.accommodation,
+    image: imageAssets.deluxeRoom,
+    gallery: [imageAssets.deluxeRoomBalcony],
     description:
-      "The existing lodge listing describes a King-bed room with a balcony for up to 2 guests. Confirm current room details with the lodge.",
+      "Legacy copy describes one King bed, one bedroom and bathroom, a balcony and in-room TV. It presents the balcony as a place to sit as the sun sets and positions the room for couples or business travellers. Confirm current details.",
     occupancy:
-      "Existing listing: maximum 2 guests. Confirm the current occupancy limit.",
-    amenities:
-      "The existing room listing includes free Wi-Fi, lift access, swimming pool, air conditioning, parking and television. Confirm current availability.",
+      "The legacy page lists up to 2 guests. The Single-Occupancy rate option is configured for 1 guest per room.",
+    bedConfiguration: "One King bed, as listed on the legacy room page.",
     confirmationNote:
-      "Room details and current amenity availability require lodge confirmation.",
+      "Confirm that the legacy King-bed configuration and room layout reflect the current Deluxe inventory.",
     rates: [
       {
         id: "deluxe-single-occupancy",
@@ -72,15 +74,15 @@ export const roomCategories = [
   {
     id: "executive-suite",
     title: "Executive Suite",
-    image: imageAssets.accommodation,
+    image: imageAssets.executiveSuite,
+    gallery: [imageAssets.executiveSittingArea],
     description:
-      "The existing room page describes a sitting room and balcony. Its pages conflict about the bed setup, so confirm the current configuration with the lodge.",
+      "Legacy copy describes two Queen beds, a sitting room and a large balcony with an unspecified view; room facts list one bedroom and one bathroom. Confirm that the non-bed room details remain current.",
     occupancy:
-      "Existing listing: maximum 4 guests. Confirm the current occupancy limit.",
-    amenities:
-      "The existing room listing includes free Wi-Fi, lift access, swimming pool, air conditioning, parking and television. Confirm current availability.",
+      "The legacy listing states up to 4 guests. Maximum occupancy is configured separately for each pricing option.",
+    bedConfiguration: "Two Queen beds.",
     confirmationNote:
-      "The existing website conflicts on bed configuration (two Queen beds versus two single beds).",
+      "The lodge has confirmed two Queen beds. Confirm whether the legacy sitting room, balcony and view details reflect the current suite.",
     rates: [
       {
         id: "executive-3-persons",
@@ -105,15 +107,15 @@ export const roomCategories = [
   {
     id: "standard",
     title: "Standard Room",
-    image: imageAssets.accommodation,
+    image: imageAssets.standardRoom,
+    gallery: [],
     description:
-      "The existing lodge listing describes a Queen-bed room with views toward the swimming pool, forest and Tungu River. Confirm current details with the lodge.",
+      "The lodge confirms the Queen bed configuration. Legacy copy also describes one bedroom and bathroom, views toward the pool, forest, Tungu River and sunsets, and a balcony/terrace. Confirm that these other details remain current.",
     occupancy:
-      "Existing listing: maximum 2 guests. Confirm the current occupancy limit.",
-    amenities:
-      "The existing room listing includes free Wi-Fi, lift access, swimming pool, air conditioning, parking and television. Confirm current availability.",
+      "The legacy page lists up to 2 guests. The Standard rate option is configured for 2 guests per room.",
+    bedConfiguration: "One Queen bed.",
     confirmationNote:
-      "Room details and current amenity availability require lodge confirmation.",
+      "The lodge has confirmed one Queen bed. Confirm whether the legacy room layout, views and balcony/terrace details remain current.",
     rates: [
       {
         id: "standard",

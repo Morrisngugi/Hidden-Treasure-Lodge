@@ -4,6 +4,7 @@ import {
   type RoomCategory,
 } from "@/lib/roomCategories";
 import { RoomDetailTemplate } from "@/components/RoomDetailTemplate";
+import { roomIconAssets } from "@/lib/images";
 
 type RoomCategoryCardProps = {
   category: RoomCategory;
@@ -15,15 +16,17 @@ export function RoomCategoryCard({ category }: RoomCategoryCardProps) {
       <div className="relative aspect-[16/10] overflow-hidden bg-cream">
         <Image
           src={category.image.path}
-          alt=""
+          alt={category.image.alt}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 420px"
           className="object-cover"
           style={{ objectPosition: category.image.position }}
         />
-        <p className="absolute inset-x-0 bottom-0 bg-ink/80 px-3 py-2 text-center text-[10px] font-semibold text-white">
-          Reference image — not verified lodge photography
-        </p>
+        {category.image.photographyStatus === "reference" && (
+          <p className="absolute inset-x-0 bottom-0 bg-ink/80 px-3 py-2 text-center text-[10px] font-semibold text-white">
+            Reference image — not verified lodge photography
+          </p>
+        )}
       </div>
 
       <div className="p-7">
@@ -42,6 +45,14 @@ export function RoomCategoryCard({ category }: RoomCategoryCardProps) {
                   <span className="font-bold text-ink">KSh {rate.amount}</span> per room per night
                 </p>
                 <p className="mt-1 text-xs text-stone">
+                  <Image
+                    src={roomIconAssets.guest.path}
+                    alt=""
+                    aria-hidden="true"
+                    width={roomIconAssets.guest.width}
+                    height={roomIconAssets.guest.height}
+                    className="mr-1 inline-block h-4 w-auto align-text-bottom"
+                  />
                   Maximum {formatGuestCapacity(rate.maxGuestsPerRoom)} per room
                 </p>
               </div>

@@ -30,7 +30,7 @@ export type ImageAsset = {
   alt: string;
   placement: ImagePlacement;
   position: string;
-  temporaryStatus: "unconfirmed temporary reference";
+  photographyStatus: "reference" | "owner-authorized";
 };
 
 export const imageAssets = {
@@ -40,7 +40,7 @@ export const imageAssets = {
     alt: "Hidden Treasure Lodge exterior building and landscaped grounds.",
     placement: "Homepage hero",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
   },
   hero: {
     path: publicAssetPath("/images/Nature View.jpg"),
@@ -48,7 +48,7 @@ export const imageAssets = {
     alt: "Forest and mountain landscape with a river.",
     placement: "Homepage hero",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
   },
   accommodation: {
     path: publicAssetPath("/images/Accommodation.jpg"),
@@ -56,7 +56,7 @@ export const imageAssets = {
     alt: "Warm guest room with a large bed, lounge seating and forest-facing windows.",
     placement: "Accommodation introduction",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
   },
   cottages: {
     path: publicAssetPath("/images/Self-Catering Cottages.jpg"),
@@ -64,7 +64,47 @@ export const imageAssets = {
     alt: "Cottage exterior beside a landscaped pool.",
     placement: "Accommodation introduction",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
+  },
+  standardRoom: {
+    path: publicAssetPath("/images/rooms/standard-room.jpg"),
+    category: "Accommodation",
+    alt: "Standard room with a white bed, teal bedding and matching curtains.",
+    placement: "Accommodation introduction",
+    position: "center",
+    photographyStatus: "owner-authorized",
+  },
+  deluxeRoom: {
+    path: publicAssetPath("/images/rooms/deluxe-room.jpg"),
+    category: "Accommodation",
+    alt: "Deluxe room with a white bed and yellow accents.",
+    placement: "Accommodation introduction",
+    position: "center",
+    photographyStatus: "owner-authorized",
+  },
+  deluxeRoomBalcony: {
+    path: publicAssetPath("/images/rooms/deluxe-room-balcony.jpg"),
+    category: "Accommodation",
+    alt: "Deluxe room bed beside the balcony doorway, with yellow curtains and trees outside.",
+    placement: "Accommodation introduction",
+    position: "center",
+    photographyStatus: "owner-authorized",
+  },
+  executiveSuite: {
+    path: publicAssetPath("/images/rooms/executive-suite.jpg"),
+    category: "Accommodation",
+    alt: "Executive Suite bedroom with white bedding and yellow accents.",
+    placement: "Accommodation introduction",
+    position: "center",
+    photographyStatus: "owner-authorized",
+  },
+  executiveSittingArea: {
+    path: publicAssetPath("/images/rooms/executive-suite-sitting-area.jpg"),
+    category: "Accommodation",
+    alt: "Executive Suite sitting area with a sofa, television and coffee table.",
+    placement: "Accommodation introduction",
+    position: "center",
+    photographyStatus: "owner-authorized",
   },
   fineDining: {
     path: publicAssetPath("/images/Fine Dining.jpg"),
@@ -72,7 +112,7 @@ export const imageAssets = {
     alt: "Fine-dining plate with vegetables and sauce being poured.",
     placement: "Dining introduction",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
   },
   clubHouse: {
     path: publicAssetPath("/images/Club House.jpg"),
@@ -80,7 +120,7 @@ export const imageAssets = {
     alt: "Lounge and bar interior with brown sofas and pendant lights.",
     placement: "Dining introduction",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
   },
   conference: {
     path: publicAssetPath("/images/Conference Hall.jpg"),
@@ -88,7 +128,7 @@ export const imageAssets = {
     alt: "Modern conference room arranged with tables and chairs.",
     placement: "Conference and events",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
   },
   gardenEvents: {
     path: publicAssetPath("/images/Garden Events.jpg"),
@@ -96,7 +136,7 @@ export const imageAssets = {
     alt: "White ceremony chairs arranged along a garden aisle.",
     placement: "Conference and events",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
   },
   ziplining: {
     path: publicAssetPath("/images/Ziplining.jpg"),
@@ -104,7 +144,7 @@ export const imageAssets = {
     alt: "Participant travelling on a zipline through dense forest.",
     placement: "Experience",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
   },
   swimmingPool: {
     path: publicAssetPath("/images/Swimming Pool.jpg"),
@@ -112,7 +152,7 @@ export const imageAssets = {
     alt: "Curved swimming pool with loungers and a resort building.",
     placement: "Experience",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
   },
   bonfire: {
     path: publicAssetPath("/images/Bonfire.jpg"),
@@ -120,7 +160,7 @@ export const imageAssets = {
     alt: "Outdoor bonfire with lanterns and dining tables at dusk.",
     placement: "Experience",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
   },
   massage: {
     path: publicAssetPath("/images/Massage & Sauna.jpg"),
@@ -128,7 +168,7 @@ export const imageAssets = {
     alt: "Spa treatment room with a sauna and massage bed.",
     placement: "Wellness",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
   },
   gym: {
     path: publicAssetPath("/images/Gym & Wellness Centre.jpg"),
@@ -136,9 +176,32 @@ export const imageAssets = {
     alt: "Modern fitness room with treadmills and exercise bikes.",
     placement: "Wellness",
     position: "center",
-    temporaryStatus: "unconfirmed temporary reference",
+    photographyStatus: "reference",
   },
 } satisfies Record<string, ImageAsset>;
+
+export const roomIconAssets = {
+  bed: {
+    path: publicAssetPath("/images/room-icons/bed-icon.png"),
+    width: 48,
+    height: 37,
+  },
+  guest: {
+    path: publicAssetPath("/images/room-icons/guest-icon.png"),
+    width: 42,
+    height: 49,
+  },
+  lift: {
+    path: publicAssetPath("/images/room-icons/key-icon.png"),
+    width: 52,
+    height: 53,
+  },
+  wifi: {
+    path: publicAssetPath("/images/room-icons/wifi-icon.png"),
+    width: 128,
+    height: 104,
+  },
+};
 
 export const galleryAssets = [
   imageAssets.hero,
