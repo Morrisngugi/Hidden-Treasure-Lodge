@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 const navigation = [
   { label: "Accommodation", href: "#accommodation" },
@@ -10,48 +13,73 @@ const navigation = [
 ];
 
 export function Header() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateHeader = () => setScrolled(window.scrollY > 24);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex h-[76px] max-w-[1320px] items-center justify-between px-5 sm:px-8">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled
+          ? "border-b border-ink/10 bg-cream/95 shadow-[0_2px_24px_rgba(57,27,15,.12)] backdrop-blur"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-[80px] max-w-[1320px] items-center justify-between px-5 sm:px-8">
         <a href="#top" aria-label="Hidden Treasure Lodge home" className="shrink-0">
-          <Image
-            src="/images/logo.jpeg"
-            alt="Hidden Treasure Lodge"
-            width={530}
-            height={331}
-            priority
-            className="h-[58px] w-auto"
-          />
+          <span className="block rounded-[6px] bg-cream/95 px-2 py-1">
+            <Image
+              src="/images/logo.jpeg"
+              alt="Hidden Treasure Lodge"
+              width={530}
+              height={331}
+              priority
+              className="h-[54px] w-auto"
+            />
+          </span>
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
           {navigation.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-ink transition-colors hover:text-gold"
+              className={`rounded-[6px] px-3 py-2 text-sm font-semibold transition ${
+                scrolled
+                  ? "text-ink hover:bg-gold/15 hover:text-ink"
+                  : "text-white hover:bg-white/15"
+              }`}
             >
               {item.label}
             </a>
           ))}
           <a
-            href="#contact"
-            className="border border-ink bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-stone"
+            href="#stay-enquiry"
+            className="ml-3 rounded-[8px] bg-gold px-5 py-3 text-sm font-bold text-ink transition hover:bg-white"
           >
-            Reservation enquiry
+            Book Your Stay
           </a>
         </nav>
 
         <details className="relative lg:hidden">
           <summary
             aria-label="Open navigation menu"
-            className="flex h-11 w-11 cursor-pointer list-none items-center justify-center border border-ink/20 text-ink"
+            className={`flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-[6px] border ${
+              scrolled
+                ? "border-ink/20 text-ink"
+                : "border-white/50 bg-ink/20 text-white"
+            }`}
           >
             <span aria-hidden="true" className="text-xl">☰</span>
           </summary>
           <nav
             aria-label="Mobile navigation"
-            className="absolute right-0 top-[52px] w-[min(86vw,360px)] border border-ink/10 bg-cream p-5 shadow-quiet"
+            className="absolute right-0 top-[52px] w-[min(86vw,360px)] rounded-[14px] border border-ink/10 bg-cream p-5 shadow-quiet"
           >
             <div className="flex flex-col">
               {navigation.map((item) => (
@@ -64,10 +92,10 @@ export function Header() {
                 </a>
               ))}
               <a
-                href="#contact"
-                className="mt-5 bg-ink px-5 py-4 text-center text-sm font-semibold text-white"
+                href="#stay-enquiry"
+                className="mt-5 rounded-[8px] bg-gold px-5 py-4 text-center text-sm font-bold text-ink"
               >
-                Reservation enquiry
+                Book Your Stay
               </a>
             </div>
           </nav>

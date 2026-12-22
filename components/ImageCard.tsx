@@ -6,7 +6,8 @@ type ImageCardProps = {
   title: string;
   description: string;
   priority?: boolean;
-  className?: string;
+  aspect?: "standard" | "wide";
+  dark?: boolean;
 };
 
 export function ImageCard({
@@ -14,29 +15,42 @@ export function ImageCard({
   title,
   description,
   priority = false,
-  className = "",
+  aspect = "standard",
+  dark = false,
 }: ImageCardProps) {
   return (
     <article
-      className={`overflow-hidden border border-ink/10 bg-white ${className}`}
+      className={`overflow-hidden rounded-[16px] border transition duration-300 hover:-translate-y-1 hover:shadow-quiet ${
+        dark
+          ? "border-white/10 bg-white/[0.06]"
+          : "border-ink/10 bg-white"
+      }`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-cream">
+      <div
+        className={`relative overflow-hidden bg-cream ${
+          aspect === "wide" ? "aspect-[16/10]" : "aspect-[4/3]"
+        }`}
+      >
         <Image
           src={asset.path}
           alt={asset.alt}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover"
+          className="object-cover transition duration-500 hover:scale-[1.04]"
           style={{ objectPosition: asset.position }}
           priority={priority}
         />
-        <span className="absolute left-4 top-4 bg-ink/75 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
+        <span className="absolute left-4 top-4 rounded-[4px] bg-ink/75 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-white">
           Temporary visual reference
         </span>
       </div>
-      <div className="p-6">
-        <h3 className="font-serif text-2xl text-ink">{title}</h3>
-        <p className="mt-3 text-sm leading-6 text-stone">{description}</p>
+      <div className="p-7">
+        <h3 className={`font-serif text-2xl ${dark ? "text-white" : "text-ink"}`}>
+          {title}
+        </h3>
+        <p className={`mt-3 text-sm leading-6 ${dark ? "text-white/65" : "text-stone"}`}>
+          {description}
+        </p>
       </div>
     </article>
   );

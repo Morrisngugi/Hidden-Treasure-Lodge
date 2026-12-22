@@ -1,6 +1,7 @@
 export function Footer() {
   return (
-    <footer id="contact" className="bg-ink text-white">
+    <footer id="contact" className="bg-[#171310] text-white">
+      <div className="h-1 bg-gradient-to-r from-gold via-[#e8c97a] to-gold" />
       <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <p className="font-serif text-3xl">Hidden Treasure Lodge</p>
@@ -11,27 +12,27 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">
+          <h2 className="text-xs font-bold uppercase tracking-[0.24em] text-gold">
             Explore
           </h2>
           <nav aria-label="Footer navigation" className="mt-5 flex flex-col gap-3 text-sm">
-            <a href="#accommodation" className="text-white/80 hover:text-white">Accommodation</a>
-            <a href="#dining" className="text-white/80 hover:text-white">Dining</a>
-            <a href="#events" className="text-white/80 hover:text-white">Meetings & Events</a>
-            <a href="#experiences" className="text-white/80 hover:text-white">Experiences</a>
-            <a href="#wellness" className="text-white/80 hover:text-white">Wellness</a>
-            <a href="#gallery" className="text-white/80 hover:text-white">Gallery</a>
+            <a href="#accommodation" className="text-white/75 hover:text-gold">Accommodation</a>
+            <a href="#dining" className="text-white/75 hover:text-gold">Dining</a>
+            <a href="#events" className="text-white/75 hover:text-gold">Meetings & Events</a>
+            <a href="#experiences" className="text-white/75 hover:text-gold">Experiences</a>
+            <a href="#wellness" className="text-white/75 hover:text-gold">Wellness</a>
+            <a href="#gallery" className="text-white/75 hover:text-gold">Gallery</a>
           </nav>
         </div>
 
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">
+          <h2 className="text-xs font-bold uppercase tracking-[0.24em] text-gold">
             Reservations
           </h2>
           <p className="mt-5 text-sm leading-6 text-white/65">
             Contact details and reservation instructions are pending owner confirmation.
           </p>
-          <p className="mt-4 text-sm font-semibold text-white">
+          <p className="mt-5 inline-flex rounded-[8px] bg-gold px-5 py-3 text-sm font-bold text-ink">
             Reservation enquiry
           </p>
         </div>

@@ -28,6 +28,14 @@ The header and footer use homepage section anchors:
 
 Individual service pages are intentionally not generated in Phase 1.
 
+## Homepage visual direction
+
+The homepage uses a full-screen photographic hero, fixed transparent-to-solid navigation,
+centered serif section headings, overlapping editorial imagery, rounded service cards,
+a masonry-style gallery and a dark footer. This visual hierarchy is inspired by the
+reference hotel website, while using the Hidden Treasure Lodge brand palette and supplied
+temporary assets.
+
 ## Validation
 
 Dependencies were not installed for this task. Run these commands after the project
