@@ -1,6 +1,16 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import {
+  useEffect,
+  useState,
+  type FormEvent,
+  type MouseEvent,
+} from "react";
+import { enquiryContacts } from "@/lib/enquiryContacts";
+import {
+  calculateNumberOfNights,
+  createEnquiryContactLinks,
+} from "@/lib/enquiryMessage";
 import { roomCategories } from "@/lib/roomCategories";
 
 const roomOptions = roomCategories.flatMap((category) =>
@@ -18,7 +28,7 @@ type FormValues = {
   name: string;
   email: string;
   phone: string;
-  message: string;
+  additionalRequests: string;
 };
 
 const initialValues: FormValues = {
@@ -29,14 +39,38 @@ const initialValues: FormValues = {
   name: "",
   email: "",
   phone: "",
-  message: "",
+  additionalRequests: "",
 };
+
+function isValidEmail(email: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}
+
+function getIncompleteStep(
+  values: FormValues,
+  hasSelectedRate: boolean,
+  numberOfNights: number | null,
+) {
+  const guestCount = Number(values.guests);
+  if (
+    !values.checkIn ||
+    !values.checkOut ||
+    numberOfNights === null ||
+    !Number.isInteger(guestCount) ||
+    guestCount < 1
+  ) {
+    return 1;
+  }
+  if (!hasSelectedRate) return 2;
+  if (!values.name.trim() || !isValidEmail(values.email)) return 3;
+  return null;
+}
 
 export function StayEnquiryForm() {
   const [step, setStep] = useState(1);
   const [values, setValues] = useState(initialValues);
-  const [status, setStatus] = useState("");
   const [rateMessage, setRateMessage] = useState("");
+  const [validationMessage, setValidationMessage] = useState("");
 
   useEffect(() => {
     const requestedRateId = new URLSearchParams(window.location.search).get("rate");
@@ -55,31 +89,76 @@ export function StayEnquiryForm() {
 
   function updateValue(field: keyof FormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
+    setValidationMessage("");
     if (field === "rateOptionId") setRateMessage("");
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (step >= 4) return;
 
-    if (step < 4) {
-      setStep((current) => current + 1);
-      setStatus("");
+    if (step === 1 && calculateNumberOfNights(values.checkIn, values.checkOut) === null) {
+      setValidationMessage("Check-out must be after check-in.");
       return;
     }
 
-    setStatus(
-      "This is a demonstration confirmation. No enquiry was sent and no availability was checked.",
-    );
+    if (step === 2 && !selectedRate) {
+      setValidationMessage("Select an accommodation option to continue.");
+      return;
+    }
+
+    if (step === 3 && (!values.name.trim() || !isValidEmail(values.email))) {
+      setValidationMessage("Enter your name and a valid email address to continue.");
+      return;
+    }
+
+    setStep((current) => current + 1);
+    setValidationMessage("");
   }
 
   function goBack() {
     setStep((current) => Math.max(1, current - 1));
-    setStatus("");
+    setValidationMessage("");
   }
 
   const selectedRate = roomOptions.find(
     (option) => option.id === values.rateOptionId,
   );
+  const numberOfNights = calculateNumberOfNights(
+    values.checkIn,
+    values.checkOut,
+  );
+  const incompleteStep = getIncompleteStep(
+    values,
+    Boolean(selectedRate),
+    numberOfNights,
+  );
+  const contactLinks =
+    incompleteStep === null && selectedRate && numberOfNights !== null
+      ? createEnquiryContactLinks({
+          guestName: values.name,
+          phone: values.phone,
+          email: values.email,
+          accommodation: selectedRate.categoryTitle,
+          selectedOption: selectedRate.label,
+          rateAmount: selectedRate.amount,
+          checkIn: values.checkIn,
+          checkOut: values.checkOut,
+          numberOfNights,
+          guests: values.guests,
+          additionalRequests: values.additionalRequests,
+        })
+      : null;
+
+  function handleContactClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (incompleteStep === null) return;
+
+    event.preventDefault();
+    setStep(incompleteStep);
+    setValidationMessage(
+      "Complete the required enquiry details before opening an email or WhatsApp draft.",
+    );
+  }
 
   return (
     <section
@@ -99,11 +178,11 @@ export function StayEnquiryForm() {
             Plan an enquiry for your stay.
           </h2>
           <p className="mt-6 text-base leading-7 text-stone">
-            This four-step interface prepares a stay enquiry. It does not check live
-            availability, send an enquiry or accept payments.
+            Complete the four steps, then open a prefilled email or WhatsApp draft.
+            This form does not check live availability or process payments.
           </p>
           <p className="mt-4 text-sm leading-6 text-stone">
-            A future booking backend or enquiry service will be required for live use.
+            Review and send the draft in your chosen app. The lodge must confirm availability.
           </p>
 
           <ol className="mt-8 grid gap-3 text-sm" aria-label="Enquiry progress">
@@ -111,7 +190,7 @@ export function StayEnquiryForm() {
               "Availability enquiry",
               "Room selection",
               "Guest details",
-              "Enquiry confirmation",
+              "Review & contact",
             ].map((label, index) => (
               <li
                 key={label}
@@ -285,12 +364,14 @@ export function StayEnquiryForm() {
                 />
               </label>
               <label className="mt-5 block text-sm font-semibold text-ink">
-                Message
+                Additional requests
                 <textarea
-                  name="message"
+                  name="additional-requests"
                   rows={4}
-                  value={values.message}
-                  onChange={(event) => updateValue("message", event.target.value)}
+                  value={values.additionalRequests}
+                  onChange={(event) =>
+                    updateValue("additionalRequests", event.target.value)
+                  }
                   className="mt-2 w-full rounded-[8px] border border-ink/20 px-4 py-3 text-base font-normal text-ink"
                 />
               </label>
@@ -300,9 +381,11 @@ export function StayEnquiryForm() {
           {step === 4 ? (
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
-                Step 4 · Enquiry confirmation
+                Step 4 · Review & contact
               </p>
-              <h3 className="mt-3 font-serif text-3xl text-ink">Review your enquiry preview</h3>
+              <h3 className="mt-3 font-serif text-3xl text-ink">
+                Review your enquiry details
+              </h3>
               <dl className="mt-6 grid gap-4 text-sm">
                 <div className="border-b border-ink/10 pb-4">
                   <dt className="text-stone">Preferred dates</dt>
@@ -311,28 +394,89 @@ export function StayEnquiryForm() {
                   </dd>
                 </div>
                 <div className="border-b border-ink/10 pb-4">
-                  <dt className="text-stone">Guests</dt>
+                  <dt className="text-stone">Number of nights</dt>
+                  <dd className="mt-1 font-semibold text-ink">
+                    {numberOfNights ?? "Not available"}
+                  </dd>
+                </div>
+                <div className="border-b border-ink/10 pb-4">
+                  <dt className="text-stone">Number of guests</dt>
                   <dd className="mt-1 font-semibold text-ink">{values.guests}</dd>
                 </div>
                 <div className="border-b border-ink/10 pb-4">
-                  <dt className="text-stone">Selected accommodation option</dt>
+                  <dt className="text-stone">Accommodation option and rate</dt>
                   <dd className="mt-1 font-semibold text-ink">
                     {selectedRate
                       ? `${selectedRate.categoryTitle} · ${selectedRate.label} · KSh ${selectedRate.amount} per night`
                       : "No option selected"}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-stone">Guest</dt>
-                  <dd className="mt-1 font-semibold text-ink">
-                    {values.name} · {values.email}
-                  </dd>
+                <div className="border-b border-ink/10 pb-4">
+                  <dt className="text-stone">Guest name</dt>
+                  <dd className="mt-1 font-semibold text-ink">{values.name}</dd>
                 </div>
+                {values.phone.trim() ? (
+                  <div className="border-b border-ink/10 pb-4">
+                    <dt className="text-stone">Phone</dt>
+                    <dd className="mt-1 font-semibold text-ink">{values.phone}</dd>
+                  </div>
+                ) : null}
+                <div className="border-b border-ink/10 pb-4">
+                  <dt className="text-stone">Email</dt>
+                  <dd className="mt-1 font-semibold text-ink">{values.email}</dd>
+                </div>
+                {values.additionalRequests.trim() ? (
+                  <div>
+                    <dt className="text-stone">Additional requests</dt>
+                    <dd className="mt-1 whitespace-pre-wrap font-semibold text-ink">
+                      {values.additionalRequests}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
-              <p className="mt-6 border-l-2 border-gold pl-4 text-sm leading-6 text-stone">
-                This preview does not confirm availability or reservation status.
-              </p>
+              <div className="mt-6 rounded-[12px] border-l-2 border-gold bg-cream p-5">
+                <p className="text-sm leading-6 text-stone">
+                  Choose a contact option to open this information as a draft. Nothing is sent
+                  automatically. Review and send it in your app; the lodge will confirm availability.
+                </p>
+                {contactLinks ? (
+                  <>
+                    <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                      <a
+                        href={contactLinks.emailHref}
+                        onClick={handleContactClick}
+                        className="rounded-[10px] bg-ink px-6 py-4 text-center text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-stone"
+                      >
+                        Send via Email
+                      </a>
+                      <a
+                        href={contactLinks.whatsappHref}
+                        onClick={handleContactClick}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-[10px] bg-[#218c58] px-6 py-4 text-center text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-[#176b42]"
+                      >
+                        Send via WhatsApp
+                      </a>
+                    </div>
+                    <p className="mt-4 text-xs text-stone">
+                      Email: {enquiryContacts.email} · WhatsApp:{" "}
+                      {enquiryContacts.whatsappDisplayNumber}
+                    </p>
+                  </>
+                ) : (
+                  <p role="alert" className="mt-4 text-sm font-semibold text-ink">
+                    Complete all required details before choosing a contact option.
+                  </p>
+                )}
+              </div>
             </div>
+          ) : null}
+
+          {validationMessage ? (
+            <p role="alert" className="mt-5 text-sm font-semibold text-ink">
+              {validationMessage}
+            </p>
           ) : null}
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -345,17 +489,15 @@ export function StayEnquiryForm() {
                 Back
               </button>
             ) : null}
-            <button
-              type="submit"
-              className="rounded-[10px] bg-ink px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-stone"
-            >
-              {step < 4 ? "Continue" : "Complete Preview"}
-            </button>
+            {step < 4 ? (
+              <button
+                type="submit"
+                className="rounded-[10px] bg-ink px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-stone"
+              >
+                Continue
+              </button>
+            ) : null}
           </div>
-
-          <p aria-live="polite" className="mt-5 text-sm leading-6 text-stone">
-            {status}
-          </p>
         </form>
       </div>
     </section>

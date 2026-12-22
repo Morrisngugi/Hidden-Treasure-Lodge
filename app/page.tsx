@@ -134,8 +134,8 @@ export default function HomePage() {
                   Stay enquiry
                 </p>
                 <p className="mt-2 max-w-xl text-sm leading-6 text-stone">
-                  The enquiry form is a demonstration only. It does not check availability,
-                  accept payments or send an enquiry.
+                  The form prepares an email or WhatsApp draft. It does not check live
+                  availability or process payments.
                 </p>
               </div>
               <a
