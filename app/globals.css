@@ -25,6 +25,82 @@ body {
   color: #ffffff;
 }
 
+@keyframes carousel-slide-in-from-right {
+  from {
+    opacity: 0.85;
+    transform: translate3d(100%, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes carousel-slide-out-to-left {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    opacity: 0.7;
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes carousel-slide-in-from-left {
+  from {
+    opacity: 0.85;
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes carousel-slide-out-to-right {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    opacity: 0.7;
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.carousel-slide-in-from-right,
+.carousel-slide-in-from-left {
+  animation: 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.carousel-slide-in-from-right {
+  animation-name: carousel-slide-in-from-right;
+}
+
+.carousel-slide-in-from-left {
+  animation-name: carousel-slide-in-from-left;
+}
+
+.carousel-slide-out-to-left,
+.carousel-slide-out-to-right {
+  animation: 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.carousel-slide-out-to-left {
+  animation-name: carousel-slide-out-to-left;
+}
+
+.carousel-slide-out-to-right {
+  animation-name: carousel-slide-out-to-right;
+}
+
 a,
 button,
 summary {

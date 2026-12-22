@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { PhotographyLabel } from "@/components/PhotographyLabel";
 import type { ImageAsset } from "@/lib/images";
 
@@ -11,16 +11,40 @@ type ImageCarouselProps = {
   priority: boolean;
 };
 
+type SlideDirection = "forward" | "backward";
+
 export function ImageCarousel({ assets, label, priority }: ImageCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [previousIndex, setPreviousIndex] = useState<number | null>(null);
+  const [slideDirection, setSlideDirection] = useState<SlideDirection>("forward");
+  const [isTransitioning, setIsTransitioning] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [allowReducedMotionPlayback, setAllowReducedMotionPlayback] = useState(false);
   const activeAsset = assets[activeIndex];
+  const previousAsset = previousIndex === null ? null : assets[previousIndex];
   const playbackAllowed = !prefersReducedMotion || allowReducedMotionPlayback;
   const isAutoPlaying = isPlaying && playbackAllowed && !isHovered && !isFocused;
+  const showSlide = useCallback(
+    (direction: SlideDirection) => {
+      if (assets.length < 2) {
+        return;
+      }
+
+      const nextIndex =
+        direction === "forward"
+          ? (activeIndex + 1) % assets.length
+          : (activeIndex - 1 + assets.length) % assets.length;
+
+      setPreviousIndex(activeIndex);
+      setSlideDirection(direction);
+      setIsTransitioning(true);
+      setActiveIndex(nextIndex);
+    },
+    [activeIndex, assets.length],
+  );
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -36,12 +60,10 @@ export function ImageCarousel({ assets, label, priority }: ImageCarouselProps) {
       return;
     }
 
-    const intervalId = window.setInterval(() => {
-      setActiveIndex((index) => (index + 1) % assets.length);
-    }, 5000);
+    const timeoutId = window.setTimeout(() => showSlide("forward"), 5000);
 
-    return () => window.clearInterval(intervalId);
-  }, [activeIndex, assets.length, isAutoPlaying]);
+    return () => window.clearTimeout(timeoutId);
+  }, [assets.length, isAutoPlaying, showSlide]);
 
   if (!activeAsset) {
     return null;
@@ -65,14 +87,41 @@ export function ImageCarousel({ assets, label, priority }: ImageCarouselProps) {
         }
       }}
     >
+      {isTransitioning && previousAsset && (
+        <Image
+          key={`previous-${previousAsset.path}`}
+          src={previousAsset.path}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className={
+            slideDirection === "forward"
+              ? "carousel-slide-out-to-right object-cover"
+              : "carousel-slide-out-to-left object-cover"
+          }
+          style={{ objectPosition: previousAsset.position }}
+        />
+      )}
       <Image
+        key={`active-${activeAsset.path}`}
         src={activeAsset.path}
         alt={activeAsset.alt}
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        className="object-cover transition duration-500 hover:scale-[1.04]"
+        className={`object-cover transition duration-500 hover:scale-[1.04] ${
+          isTransitioning
+            ? slideDirection === "forward"
+              ? "carousel-slide-in-from-left"
+              : "carousel-slide-in-from-right"
+            : ""
+        }`}
         style={{ objectPosition: activeAsset.position }}
         priority={priority}
+        onAnimationEnd={() => {
+          setPreviousIndex(null);
+          setIsTransitioning(false);
+        }}
       />
       <PhotographyLabel asset={activeAsset} />
       {assets.length > 1 && (
@@ -80,9 +129,7 @@ export function ImageCarousel({ assets, label, priority }: ImageCarouselProps) {
           <button
             type="button"
             aria-label={`Previous image in ${label} carousel`}
-            onClick={() =>
-              setActiveIndex((index) => (index - 1 + assets.length) % assets.length)
-            }
+            onClick={() => showSlide("backward")}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-ink/80 text-white shadow-quiet transition hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <svg
@@ -146,9 +193,7 @@ export function ImageCarousel({ assets, label, priority }: ImageCarouselProps) {
           <button
             type="button"
             aria-label={`Next image in ${label} carousel`}
-            onClick={() =>
-              setActiveIndex((index) => (index + 1) % assets.length)
-            }
+            onClick={() => showSlide("forward")}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-ink/80 text-white shadow-quiet transition hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <svg
