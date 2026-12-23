@@ -1,5 +1,17 @@
 import { enquiryContacts } from "@/lib/enquiryContacts";
 
+const socialLinks = [
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/share/19kw4n2KF5/?mibextid=wwXIfr",
+  },
+  { label: "TikTok", href: "https://vt.tiktok.com/ZSGn6Vovg/" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/hiddentreasurelodge?knvt=MWd6eWY3c2IzMDJoYg==",
+  },
+];
+
 export function Footer() {
   return (
     <footer id="contact" className="bg-[#171310] text-white">
@@ -11,6 +23,23 @@ export function Footer() {
           <p className="mt-6 max-w-md text-sm leading-6 text-white/65">
             A refined place for accommodation, dining, meetings, experiences and wellness.
           </p>
+          <nav
+            aria-label="Social media"
+            className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm"
+          >
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Hidden Treasure Lodge on ${link.label}`}
+                className="text-white/75 underline decoration-white/25 underline-offset-4 hover:text-gold"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
         </div>
 
         <div>
