@@ -608,7 +608,7 @@ export function StayEnquiryForm() {
                 </p>
                 {contactLinks ? (
                   <>
-                    <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                    <div className="mt-5 flex flex-col gap-6 sm:flex-row">
                       <a
                         href={contactLinks.emailHref}
                         onClick={handleContactClick}
@@ -660,7 +660,7 @@ export function StayEnquiryForm() {
             </p>
           ) : null}
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
             {step > 1 ? (
               <button
                 type="button"
