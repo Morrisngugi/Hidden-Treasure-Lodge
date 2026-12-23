@@ -37,12 +37,12 @@ export function Header() {
     >
       <div className="mx-auto flex h-[80px] max-w-[1320px] items-center justify-between px-5 sm:px-8">
         <a href="#top" aria-label="Hidden Treasure Lodge home" className="shrink-0">
-          <span className="block rounded-[6px] bg-cream/95 px-2 py-1">
+          <span className="block rounded-[6px] bg-white/95 px-2 py-1">
             <Image
-              src={publicAssetPath("/images/logo.jpeg")}
-              alt="Hidden Treasure Lodge"
-              width={530}
-              height={331}
+              src={publicAssetPath("/images/logo-1.png")}
+              alt="Hidden Treasure Lodge, Where Comfort Meets Nature"
+              width={114}
+              height={59}
               priority
               className="h-[54px] w-auto"
             />

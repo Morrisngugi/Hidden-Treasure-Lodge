@@ -16,14 +16,8 @@ export const metadata: Metadata = {
     "Discover Hidden Treasure Lodge, where comfort meets nature.",
   icons: {
     icon: [
-      { url: publicAssetPath("/favicon.ico"), sizes: "any" },
       {
-        url: publicAssetPath("/favicon-16x16.png"),
-        type: "image/png",
-        sizes: "16x16",
-      },
-      {
-        url: publicAssetPath("/favicon-32x32.png"),
+        url: publicAssetPath("/favicon-32x32-1.png"),
         type: "image/png",
         sizes: "32x32",
       },
