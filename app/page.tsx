@@ -9,6 +9,7 @@ import { AccommodationFacilities } from "@/components/AccommodationFacilities";
 import { RoomCategoryCard } from "@/components/RoomCategoryCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { StayEnquiryForm } from "@/components/StayEnquiryForm";
+import { enquiryContacts } from "@/lib/enquiryContacts";
 import { galleryAssets, imageAssets } from "@/lib/images";
 import { roomCategories } from "@/lib/roomCategories";
 
@@ -242,7 +243,21 @@ export default function HomePage() {
               />
             </div>
             <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-6 text-stone">
-              Planning a meeting or celebration? Contact the lodge to discuss your plans.
+              Planning a meeting or celebration? Call{" "}
+              <a
+                href={enquiryContacts.telephoneHref}
+                className="text-forest underline underline-offset-4"
+              >
+                {enquiryContacts.telephoneDisplay}
+              </a>{" "}
+              or{" "}
+              <a
+                href={`mailto:${enquiryContacts.email}`}
+                className="text-forest underline underline-offset-4"
+              >
+                email the lodge
+              </a>{" "}
+              to discuss your plans.
             </p>
           </div>
         </section>

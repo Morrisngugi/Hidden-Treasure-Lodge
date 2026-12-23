@@ -1,3 +1,5 @@
+import { enquiryContacts } from "@/lib/enquiryContacts";
+
 export function Footer() {
   return (
     <footer id="contact" className="bg-[#171310] text-white">
@@ -34,6 +36,20 @@ export function Footer() {
             Use the stay enquiry form to prepare a message for email or WhatsApp. The lodge will
             confirm availability after receiving your enquiry.
           </p>
+          <div className="mt-5 flex flex-col gap-3 text-sm">
+            <a
+              href={enquiryContacts.telephoneHref}
+              className="text-white/75 hover:text-gold"
+            >
+              {enquiryContacts.telephoneDisplay}
+            </a>
+            <a
+              href={`mailto:${enquiryContacts.email}`}
+              className="text-white/75 hover:text-gold"
+            >
+              {enquiryContacts.email}
+            </a>
+          </div>
           <a
             href="#stay-enquiry"
             className="mt-5 inline-flex rounded-[8px] bg-gold px-5 py-3 text-sm font-bold text-ink"
@@ -46,7 +62,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-2 px-5 py-5 text-xs text-white/55 sm:px-8 md:flex-row md:items-center md:justify-between">
           <p>© 2026 Hidden Treasure Lodge. All rights reserved.</p>
-          <p>Giampampo, Tharaka Nithi County, Kenya</p>
+          <p>{enquiryContacts.location}</p>
         </div>
       </div>
     </footer>

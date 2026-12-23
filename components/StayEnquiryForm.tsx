@@ -621,8 +621,22 @@ export function StayEnquiryForm() {
                         Open WhatsApp
                       </a>
                     </div>
-                    <p className="mt-4 text-xs text-stone">
-                      Email: {enquiryContacts.email} · WhatsApp:{" "}
+                    <p className="mt-4 text-xs leading-5 text-stone">
+                      Call:{" "}
+                      <a
+                        href={enquiryContacts.telephoneHref}
+                        className="underline underline-offset-2"
+                      >
+                        {enquiryContacts.telephoneDisplay}
+                      </a>{" "}
+                      · Email:{" "}
+                      <a
+                        href={`mailto:${enquiryContacts.email}`}
+                        className="break-words underline underline-offset-2"
+                      >
+                        {enquiryContacts.email}
+                      </a>{" "}
+                      · WhatsApp:{" "}
                       {enquiryContacts.whatsappDisplayNumber}
                     </p>
                   </>

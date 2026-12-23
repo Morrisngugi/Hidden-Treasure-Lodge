@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { imageAssets } from "@/lib/images";
 import { PhotographyLabel } from "@/components/PhotographyLabel";
+import { enquiryContacts } from "@/lib/enquiryContacts";
 
 export function NatureSection() {
   return (
@@ -32,7 +33,7 @@ export function NatureSection() {
               id="location-title"
               className="mt-5 font-serif text-4xl leading-[1.05] text-white sm:text-6xl"
             >
-              Find us in Giampampo, Tharaka Nithi.
+              Find us in {enquiryContacts.location}.
             </h2>
             <p className="mt-6 text-base leading-8 text-white/70">
               Hidden Treasure Lodge is near Chuka University, along the Nairobi–Meru Highway.
@@ -42,7 +43,7 @@ export function NatureSection() {
               <div>
                 <dt className="text-white/55">Location</dt>
                 <dd className="mt-1 font-semibold text-white">
-                  Giampampo, Tharaka Nithi County, Kenya
+                  {enquiryContacts.location}
                 </dd>
               </div>
               <div>
