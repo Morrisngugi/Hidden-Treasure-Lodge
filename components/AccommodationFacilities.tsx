@@ -161,7 +161,7 @@ export function AccommodationFacilities() {
       className="rounded-[16px] border border-ink/10 bg-cream p-6 sm:p-8"
     >
       <div className="max-w-2xl">
-        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-goldContrast">
           Amenities & services
         </p>
         <h3

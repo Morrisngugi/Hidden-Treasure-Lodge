@@ -5,6 +5,7 @@ import {
 } from "@/lib/roomCategories";
 import { RoomDetailTemplate } from "@/components/RoomDetailTemplate";
 import { RoomAmenities } from "@/components/RoomAmenities";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { roomIconAssets } from "@/lib/images";
 
 type RoomCategoryCardProps = {
@@ -15,7 +16,7 @@ export function RoomCategoryCard({ category }: RoomCategoryCardProps) {
   return (
     <article className="overflow-hidden rounded-[16px] border border-ink/10 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-quiet">
       <div className="relative aspect-[16/10] overflow-hidden bg-cream">
-        <Image
+        <ResponsiveImage
           src={category.image.path}
           alt={category.image.alt}
           fill
@@ -26,7 +27,7 @@ export function RoomCategoryCard({ category }: RoomCategoryCardProps) {
       </div>
 
       <div className="p-7">
-        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-goldContrast">
           Accommodation
         </p>
         <h3 className="mt-3 font-serif text-3xl text-ink">{category.title}</h3>

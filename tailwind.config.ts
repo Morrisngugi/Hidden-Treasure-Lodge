@@ -10,6 +10,8 @@ const config: Config = {
       colors: {
         ink: "#391B0F",
         gold: "#9F8A61",
+        goldContrast: "#806C47",
+        goldOnDark: "#D8BE7D",
         cream: "#FCF8F2",
         stone: "#6F5E48",
         forest: "#3B591C",

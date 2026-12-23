@@ -1,0 +1,268 @@
+{
+  "Gym & Wellness Centre.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      1920
+    ],
+    "maxWidth": 1920
+  },
+  "Hero.jpg": {
+    "availableWidths": [
+      640,
+      1024
+    ],
+    "maxWidth": 1024
+  },
+  "dining/club-house-bar-img-0178.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      2048,
+      2560
+    ],
+    "maxWidth": 2560
+  },
+  "dining/club-house-billiards-eos-r-4420.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      2048,
+      2560
+    ],
+    "maxWidth": 2560
+  },
+  "dining/club-house-dining-room-eos-r-4370.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      2048,
+      2560
+    ],
+    "maxWidth": 2560
+  },
+  "dining/dining-buffet-chapati-img-7586.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      2048,
+      2560
+    ],
+    "maxWidth": 2560
+  },
+  "dining/dining-guests-eos-r-4309.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      2048,
+      2560
+    ],
+    "maxWidth": 2560
+  },
+  "dining/dining-room-blue-seating-eos-r-4266.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      2048,
+      2560
+    ],
+    "maxWidth": 2560
+  },
+  "dining/dining-room-red-seating-img-0175.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      2048,
+      2560
+    ],
+    "maxWidth": 2560
+  },
+  "official-site/1000101021_65178736d261e58505350acb2cca5614-28_07_2025-20_40_06.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1280
+    ],
+    "maxWidth": 1280
+  },
+  "official-site/490018919_662569436722576_3704965276814205325_n.jpg": {
+    "availableWidths": [
+      640,
+      960
+    ],
+    "maxWidth": 960
+  },
+  "official-site/IMG-20251220-WA0005.jpg": {
+    "availableWidths": [
+      640,
+      780
+    ],
+    "maxWidth": 780
+  },
+  "official-site/IMG-20251226-WA0007.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1280
+    ],
+    "maxWidth": 1280
+  },
+  "official-site/IMG_7557-scaled.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      2048,
+      2560
+    ],
+    "maxWidth": 2560
+  },
+  "rooms/Cottage sink.jpeg": {
+    "availableWidths": [
+      640,
+      1024,
+      1280
+    ],
+    "maxWidth": 1280
+  },
+  "rooms/Cottage tableroom.jpeg": {
+    "availableWidths": [
+      640,
+      1024,
+      1280
+    ],
+    "maxWidth": 1280
+  },
+  "rooms/Executing sitting.jpeg": {
+    "availableWidths": [
+      640,
+      1024,
+      1280
+    ],
+    "maxWidth": 1280
+  },
+  "rooms/Standard room 1.jpeg": {
+    "availableWidths": [
+      640,
+      1024,
+      1280
+    ],
+    "maxWidth": 1280
+  },
+  "rooms/deluxe-room-balcony.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      1620
+    ],
+    "maxWidth": 1620
+  },
+  "rooms/deluxe-room.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      1620
+    ],
+    "maxWidth": 1620
+  },
+  "rooms/durex 1.jpeg": {
+    "availableWidths": [
+      640,
+      1024,
+      1280
+    ],
+    "maxWidth": 1280
+  },
+  "rooms/executive-suite-sitting-area.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      2048,
+      2560
+    ],
+    "maxWidth": 2560
+  },
+  "rooms/executive-suite.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      2048,
+      2560
+    ],
+    "maxWidth": 2560
+  },
+  "rooms/massage.jpeg": {
+    "availableWidths": [
+      640,
+      853
+    ],
+    "maxWidth": 853
+  },
+  "rooms/outdoor event.jpeg": {
+    "availableWidths": [
+      640,
+      853
+    ],
+    "maxWidth": 853
+  },
+  "rooms/standard 1.jpeg": {
+    "availableWidths": [
+      640,
+      1024,
+      1280
+    ],
+    "maxWidth": 1280
+  },
+  "rooms/standard-room.jpg": {
+    "availableWidths": [
+      640,
+      1024,
+      1600,
+      1620
+    ],
+    "maxWidth": 1620
+  },
+  "rooms/swimming pool.jpeg": {
+    "availableWidths": [
+      640,
+      1024,
+      1280
+    ],
+    "maxWidth": 1280
+  },
+  "rooms/team building .jpeg": {
+    "availableWidths": [
+      640,
+      1024,
+      1280
+    ],
+    "maxWidth": 1280
+  },
+  "rooms/team building 1.jpeg": {
+    "availableWidths": [
+      640,
+      853
+    ],
+    "maxWidth": 853
+  },
+  "rooms/ziplining.jpeg": {
+    "availableWidths": [
+      640,
+      1024,
+      1280
+    ],
+    "maxWidth": 1280
+  }
+}

@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { imageAssets } from "@/lib/images";
 import { PhotographyLabel } from "@/components/PhotographyLabel";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { enquiryContacts } from "@/lib/enquiryContacts";
 
 export function NatureSection() {
@@ -13,7 +13,7 @@ export function NatureSection() {
       <div className="mx-auto max-w-[1320px]">
         <div className="grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:items-center">
           <div className="relative min-h-[420px] overflow-hidden rounded-[16px]">
-            <Image
+            <ResponsiveImage
               src={imageAssets.hero.path}
               alt={imageAssets.hero.alt}
               fill

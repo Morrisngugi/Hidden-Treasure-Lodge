@@ -17,7 +17,7 @@ export function SectionHeading({
     <div className={`${centered ? "mx-auto text-center" : ""} max-w-3xl`}>
       <p
         className={`mb-5 inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.28em] ${
-          light ? "text-gold" : "text-gold"
+          light ? "text-goldOnDark" : "text-goldContrast"
         }`}
       >
         <span className="h-[2px] w-5 bg-gold" aria-hidden="true" />

@@ -5,6 +5,7 @@ import {
 } from "@/lib/roomCategories";
 import { roomIconAssets } from "@/lib/images";
 import { RoomAmenities } from "@/components/RoomAmenities";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 
 type RoomDetailTemplateProps = {
   category: RoomCategory;
@@ -21,7 +22,7 @@ export function RoomDetailTemplate({
         {category.gallery.map((photo) => (
           <figure key={photo.path} className="overflow-hidden rounded-[10px]">
             <div className="relative aspect-[4/3] bg-cream">
-              <Image
+              <ResponsiveImage
                 src={photo.path}
                 alt={photo.alt}
                 fill
@@ -47,7 +48,7 @@ export function RoomDetailTemplate({
   return (
     <article className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
       <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-cream">
-        <Image
+        <ResponsiveImage
           src={category.image.path}
           alt={category.image.alt}
           fill
@@ -58,7 +59,7 @@ export function RoomDetailTemplate({
       </div>
 
       <div>
-        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-goldContrast">
           Room category
         </p>
         <h2 className="mt-3 font-serif text-4xl text-ink">{category.title}</h2>

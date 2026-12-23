@@ -1,8 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PhotographyLabel } from "@/components/PhotographyLabel";
+import { CarouselResponsiveImage } from "@/components/CarouselResponsiveImage";
+import {
+  getResponsiveImagePath,
+  getResponsiveImageSrcSet,
+} from "@/lib/imageLoader";
 import type { CarouselImageAsset } from "@/lib/images";
 import type {
   KeyboardEvent as ReactKeyboardEvent,
@@ -103,7 +107,11 @@ export function ImageCarousel({
 
     const preloadedImage = new window.Image();
     preloadedImage.decoding = "async";
-    preloadedImage.src = nextAssetPath;
+    preloadedImage.sizes =
+      "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw";
+    preloadedImage.srcset =
+      getResponsiveImageSrcSet(nextAssetPath, "avif") ?? "";
+    preloadedImage.src = getResponsiveImagePath(nextAssetPath, 640, "webp");
   }, [nextAssetPath]);
 
   useEffect(() => {
@@ -155,12 +163,13 @@ export function ImageCarousel({
           }}
         >
           {isTransitioning && previousAsset && (
-            <Image
+            <CarouselResponsiveImage
               key={`previous-${previousAsset.path}`}
               src={previousAsset.path}
               alt=""
-              aria-hidden="true"
+              aria-hidden={true}
               fill
+              priority={false}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className={
                 slideDirection === "forward"
@@ -170,7 +179,7 @@ export function ImageCarousel({
               style={{ objectPosition: previousAsset.position }}
             />
           )}
-          <Image
+          <CarouselResponsiveImage
             key={`active-${activeAsset.path}`}
             src={activeAsset.path}
             alt={activeAsset.alt}
@@ -293,7 +302,7 @@ export function ImageCarousel({
                   aria-atomic="true"
                   className="shrink-0 font-serif text-sm tracking-[0.12em] text-ink"
                 >
-                  {slideNumber} <span className="text-gold">/</span> {slideCount}
+                  {slideNumber} <span className="text-goldContrast">/</span> {slideCount}
                 </span>
               </div>
               <div

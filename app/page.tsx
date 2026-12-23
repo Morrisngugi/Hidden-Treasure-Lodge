@@ -1,10 +1,10 @@
-import Image from "next/image";
 import { Footer } from "@/components/Footer";
 import { HeroTypewriter } from "@/components/HeroTypewriter";
 import { Header } from "@/components/Header";
 import { ImageCard } from "@/components/ImageCard";
 import { NatureSection } from "@/components/NatureSection";
 import { PhotographyLabel } from "@/components/PhotographyLabel";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { AccommodationFacilities } from "@/components/AccommodationFacilities";
 import { RoomCategoryCard } from "@/components/RoomCategoryCard";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -24,7 +24,7 @@ export default function HomePage() {
           aria-labelledby="hero-title"
           className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-ink"
         >
-          <Image
+          <ResponsiveImage
             src={imageAssets.homeHero.path}
             alt={imageAssets.homeHero.alt}
             fill
@@ -69,7 +69,7 @@ export default function HomePage() {
           <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div className="relative min-h-[440px] sm:min-h-[560px]">
               <div className="absolute left-0 top-0 h-[82%] w-[76%] overflow-hidden rounded-[18px] shadow-quiet">
-                <Image
+                <ResponsiveImage
                   src={imageAssets.accommodation.path}
                   alt={imageAssets.accommodation.alt}
                   fill
@@ -79,7 +79,7 @@ export default function HomePage() {
                 <PhotographyLabel asset={imageAssets.accommodation} />
               </div>
               <div className="absolute bottom-0 right-0 h-[48%] w-[42%] overflow-hidden rounded-[16px] border-[5px] border-cream shadow-quiet">
-                <Image
+                <ResponsiveImage
                   src={imageAssets.cottages.path}
                   alt={imageAssets.cottages.alt}
                   fill
@@ -95,7 +95,7 @@ export default function HomePage() {
             </div>
 
             <div className="max-w-xl">
-              <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.28em] text-gold">
+              <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.28em] text-goldContrast">
                 Welcome to Hidden Treasure Lodge
               </p>
               <h2 className="font-serif text-5xl leading-[1.05] text-ink sm:text-6xl">
@@ -143,7 +143,7 @@ export default function HomePage() {
                 aria-labelledby="stay-times-heading"
                 className="rounded-[16px] border border-ink/10 bg-white p-6 sm:p-8"
               >
-                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-goldContrast">
                   Booking information
                 </p>
                 <h3 id="stay-times-heading" className="mt-3 font-serif text-2xl text-ink">
@@ -165,7 +165,7 @@ export default function HomePage() {
               </section>
               <div className="flex flex-col items-start justify-between gap-5 rounded-[16px] border border-ink/10 bg-cream p-6 sm:p-8">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-goldContrast">
                     Stay enquiry
                   </p>
                   <p className="mt-2 max-w-xl text-sm leading-6 text-stone">
@@ -273,7 +273,7 @@ export default function HomePage() {
             />
             <div className="mt-14 grid gap-6 lg:grid-cols-12">
               <div className="relative min-h-[520px] overflow-hidden rounded-[16px] lg:col-span-7">
-                <Image
+                <ResponsiveImage
                   src={imageAssets.hero.path}
                   alt={imageAssets.hero.alt}
                   fill
@@ -284,7 +284,7 @@ export default function HomePage() {
                 <PhotographyLabel asset={imageAssets.hero} />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-8">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-gold">Nature</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-goldOnDark">Nature</p>
                   <h3 className="mt-3 font-serif text-4xl text-white">Find Your Moment of Calm.</h3>
                   <p className="mt-2 text-sm text-white/75">
                     A footbridge, flowing water and garden greenery invite a quieter pace.
@@ -299,7 +299,7 @@ export default function HomePage() {
                   dark
                 />
                 <div className="rounded-[16px] border border-white/10 bg-white/[0.06] p-7">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-goldOnDark">
                     Outdoor experiences
                   </p>
                   <h3 className="mt-4 font-serif text-2xl text-white">
@@ -314,7 +314,7 @@ export default function HomePage() {
 
             <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:items-stretch">
               <div className="rounded-[16px] border border-white/15 bg-white/[0.04] p-8 sm:p-10">
-                <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-gold">
+                <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-goldOnDark">
                   Team Building Activities
                 </p>
                 <h3 className="mt-4 font-serif text-3xl text-white">
@@ -373,7 +373,7 @@ export default function HomePage() {
                     index % 4 === 0 ? "aspect-[4/5]" : "aspect-[4/3]"
                   }`}
                 >
-                  <Image
+                  <ResponsiveImage
                     src={asset.path}
                     alt={asset.alt}
                     fill

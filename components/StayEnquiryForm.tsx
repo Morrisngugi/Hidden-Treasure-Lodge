@@ -224,7 +224,7 @@ export function StayEnquiryForm() {
     >
       <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-gold">
+          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-goldContrast">
             Stay enquiry
           </p>
           <h2
@@ -273,7 +273,7 @@ export function StayEnquiryForm() {
         >
           {step === 1 ? (
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-goldContrast">
                 Step 1 · Availability enquiry
               </p>
               <h3 className="mt-3 font-serif text-3xl text-ink">Choose preferred dates</h3>
@@ -393,7 +393,7 @@ export function StayEnquiryForm() {
 
           {step === 2 ? (
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-goldContrast">
                 Step 2 · Room selection
               </p>
               <h3 className="mt-3 font-serif text-3xl text-ink">
@@ -454,7 +454,7 @@ export function StayEnquiryForm() {
 
           {step === 3 ? (
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-goldContrast">
                 Step 3 · Guest details
               </p>
               <h3 className="mt-3 font-serif text-3xl text-ink">Tell us how to contact you</h3>
@@ -512,7 +512,7 @@ export function StayEnquiryForm() {
 
           {step === 4 ? (
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-goldContrast">
                 Step 4 · Review & contact
               </p>
               <h3 className="mt-3 font-serif text-3xl text-ink">
