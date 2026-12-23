@@ -295,16 +295,24 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="mt-12 rounded-[16px] border border-white/15 bg-white/[0.04] p-8 sm:p-10">
-              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-gold">
-                Team Building Activities
-              </p>
-              <h3 className="mt-4 font-serif text-3xl text-white">
-                Bring your team together.
-              </h3>
-              <p className="mt-4 max-w-2xl text-sm leading-6 text-white/70">
-                Make time for shared team-building activities at Hidden Treasure Lodge.
-              </p>
+            <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:items-stretch">
+              <div className="rounded-[16px] border border-white/15 bg-white/[0.04] p-8 sm:p-10">
+                <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-gold">
+                  Team Building Activities
+                </p>
+                <h3 className="mt-4 font-serif text-3xl text-white">
+                  Bring your team together.
+                </h3>
+                <p className="mt-4 max-w-2xl text-sm leading-6 text-white/70">
+                  Make time for shared team-building activities at Hidden Treasure Lodge.
+                </p>
+              </div>
+              <ImageCard
+                asset={imageAssets.teamBuilding}
+                title="An outdoor ropes course"
+                description="Participants navigate a suspended course beneath the trees."
+                dark
+              />
             </div>
           </div>
         </section>

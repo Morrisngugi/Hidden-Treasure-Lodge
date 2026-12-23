@@ -26,7 +26,7 @@ export const roomCategories = [
     id: "cottages",
     title: "Cottages",
     image: imageAssets.cottages,
-    gallery: [],
+    gallery: [imageAssets.cottageKitchenette],
     description:
       "The Cottages have two bedrooms and one bathroom. A separate room has a set table, microwave, fridge and a sink for cleaning utensils.",
     bedConfiguration: "Two Queen beds.",
@@ -49,7 +49,10 @@ export const roomCategories = [
     id: "deluxe",
     title: "Deluxe Room",
     image: imageAssets.deluxeRoom,
-    gallery: [imageAssets.deluxeRoomAdditionalPhoto],
+    gallery: [
+      imageAssets.deluxeRoomAdditionalPhoto,
+      imageAssets.deluxeRoomSecondPhoto,
+    ],
     bedConfiguration: "One Queen bed.",
     rates: [
       {
@@ -64,7 +67,10 @@ export const roomCategories = [
     id: "executive-suite",
     title: "Executive Suite",
     image: imageAssets.executiveSuite,
-    gallery: [imageAssets.executiveSittingArea],
+    gallery: [
+      imageAssets.executiveSittingArea,
+      imageAssets.executiveSittingAreaAdditionalPhoto,
+    ],
     bedConfiguration: "Two Queen beds.",
     rates: [
       {
@@ -91,7 +97,10 @@ export const roomCategories = [
     id: "standard",
     title: "Standard Room",
     image: imageAssets.standardRoom,
-    gallery: [],
+    gallery: [
+      imageAssets.standardRoomAdditionalPhoto,
+      imageAssets.standardRoomSecondPhoto,
+    ],
     bedConfiguration: "One Queen bed.",
     rates: [
       {
