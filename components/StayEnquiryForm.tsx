@@ -608,7 +608,7 @@ export function StayEnquiryForm() {
                 </p>
                 {contactLinks ? (
                   <>
-                    <div className="mt-5 flex flex-col gap-6 sm:flex-row">
+                    <div className="mt-5 flex flex-col gap-8 lg:flex-row lg:gap-12">
                       <a
                         href={contactLinks.emailHref}
                         onClick={handleContactClick}
