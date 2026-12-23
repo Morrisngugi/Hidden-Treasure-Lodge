@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Footer } from "@/components/Footer";
+import { HeroTypewriter } from "@/components/HeroTypewriter";
 import { Header } from "@/components/Header";
 import { ImageCard } from "@/components/ImageCard";
 import { NatureSection } from "@/components/NatureSection";
@@ -42,6 +43,7 @@ export default function HomePage() {
               <br />
               Meets Nature
             </h1>
+            <HeroTypewriter />
             <p className="mx-auto mt-7 max-w-2xl text-base leading-7 text-white/90 sm:text-lg">
               A nature-led stay shaped by comfort, calm and thoughtful hospitality.
             </p>

@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { publicAssetPath } from "@/lib/publicAssetPath";
 import "./globals.css";
+
+const allura = localFont({
+  src: "./fonts/Allura-Regular.woff2",
+  variable: "--font-script",
+  display: "swap",
+  weight: "400",
+});
 
 export const metadata: Metadata = {
   title: "Hidden Treasure Lodge",
@@ -35,7 +43,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className={allura.variable}>{children}</body>
     </html>
   );
 }

@@ -18,6 +18,7 @@ const config: Config = {
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "Arial", "sans-serif"],
+        script: ["var(--font-script)", "cursive"],
       },
       boxShadow: {
         quiet: "0 12px 40px rgba(57, 27, 15, 0.08)",
