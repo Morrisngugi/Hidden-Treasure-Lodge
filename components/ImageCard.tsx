@@ -1,17 +1,27 @@
 import Image from "next/image";
 import { ImageCarousel } from "@/components/ImageCarousel";
-import type { ImageAsset } from "@/lib/images";
+import type { CarouselImageAsset, ImageAsset } from "@/lib/images";
 import { PhotographyLabel } from "@/components/PhotographyLabel";
 
-type ImageCardProps = {
-  asset: ImageAsset;
-  additionalAssets?: readonly ImageAsset[];
+type ImageCardBaseProps = {
   title: string;
   description: string;
   priority?: boolean;
   aspect?: "standard" | "wide";
   dark?: boolean;
 };
+
+type ImageCardProps = ImageCardBaseProps &
+  (
+    | {
+        asset: CarouselImageAsset;
+        additionalAssets: readonly CarouselImageAsset[];
+      }
+    | {
+        asset: ImageAsset;
+        additionalAssets?: undefined;
+      }
+  );
 
 export function ImageCard({
   asset,

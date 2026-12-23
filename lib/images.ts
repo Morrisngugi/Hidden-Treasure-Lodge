@@ -31,6 +31,17 @@ export type ImageAsset = {
   placement: ImagePlacement;
   position: string;
   photographyStatus: "reference" | "owner-authorized";
+  marketingCopy?: CarouselMarketingCopy;
+};
+
+export type CarouselMarketingCopy = {
+  category: string;
+  headline: string;
+  supporting: string;
+};
+
+export type CarouselImageAsset = ImageAsset & {
+  marketingCopy: CarouselMarketingCopy;
 };
 
 export const imageAssets = {
@@ -113,6 +124,11 @@ export const imageAssets = {
     placement: "Dining introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Fine Dining",
+      headline: "A Table Made for Togetherness.",
+      supporting: "Settle in, share good company and enjoy time around the table.",
+    },
   },
   diningRoomBlueSeating: {
     path: publicAssetPath("/images/dining/dining-room-red-seating-img-0175.jpg"),
@@ -121,6 +137,11 @@ export const imageAssets = {
     placement: "Dining introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Fine Dining",
+      headline: "Gather Around Something Special.",
+      supporting: "A welcoming setting for meals, conversation and lingering a little longer.",
+    },
   },
   diningRoomRedSeating: {
     path: publicAssetPath("/images/dining/dining-room-blue-seating-eos-r-4266.jpg"),
@@ -129,6 +150,11 @@ export const imageAssets = {
     placement: "Dining introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Fine Dining",
+      headline: "Make Every Meal a Moment.",
+      supporting: "Take your time in a relaxed room made for easy conversation.",
+    },
   },
   diningBuffetChapati: {
     path: publicAssetPath("/images/dining/dining-buffet-chapati-img-7586.jpg"),
@@ -137,6 +163,11 @@ export const imageAssets = {
     placement: "Dining introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Fine Dining",
+      headline: "Take Your Time. Savour the Moment.",
+      supporting: "Slow down, settle in and enjoy a meal at your own pace.",
+    },
   },
   clubHouse: {
     path: publicAssetPath("/images/dining/club-house-bar-img-0178.jpg"),
@@ -145,6 +176,11 @@ export const imageAssets = {
     placement: "Dining introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Club House",
+      headline: "Pause and Settle In.",
+      supporting: "Make the Club House your place to pause and enjoy a change of pace.",
+    },
   },
   clubHouseDiningRoom: {
     path: publicAssetPath("/images/dining/club-house-dining-room-eos-r-4370.jpg"),
@@ -153,6 +189,11 @@ export const imageAssets = {
     placement: "Dining introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Club House",
+      headline: "A Comfortable Place to Connect.",
+      supporting: "Find room to gather and enjoy unhurried conversation.",
+    },
   },
   clubHouseBilliards: {
     path: publicAssetPath("/images/dining/club-house-billiards-eos-r-4420.jpg"),
@@ -161,6 +202,11 @@ export const imageAssets = {
     placement: "Dining introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Club House",
+      headline: "A Little Friendly Competition.",
+      supporting: "Enjoy a leisurely game together at the Club House.",
+    },
   },
   conference: {
     path: publicAssetPath("/images/Conference Hall.jpg"),

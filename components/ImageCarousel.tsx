@@ -3,14 +3,14 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PhotographyLabel } from "@/components/PhotographyLabel";
-import type { ImageAsset } from "@/lib/images";
+import type { CarouselImageAsset } from "@/lib/images";
 import type {
   KeyboardEvent as ReactKeyboardEvent,
   PointerEvent as ReactPointerEvent,
 } from "react";
 
 type ImageCarouselProps = {
-  assets: readonly ImageAsset[];
+  assets: readonly CarouselImageAsset[];
   label: string;
   priority: boolean;
   aspect: "standard" | "wide";
@@ -194,13 +194,21 @@ export function ImageCarousel({
         </div>
 
         <figcaption className="border-b border-ink/10 bg-cream px-4 pb-4 pt-3 sm:px-5">
-          <p
+          <div
             aria-live={isAutoPlaying ? "off" : "polite"}
             aria-atomic="true"
-            className="line-clamp-2 min-h-10 text-xs leading-5 text-stone sm:text-sm"
+            className="min-h-[6.25rem]"
           >
-            {activeAsset.alt}
-          </p>
+            <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-forest">
+              {activeAsset.marketingCopy.category}
+            </p>
+            <h4 className="mt-1 font-serif text-base leading-snug text-ink sm:text-lg">
+              {activeAsset.marketingCopy.headline}
+            </h4>
+            <p className="mt-1 text-xs leading-5 text-stone sm:text-sm">
+              {activeAsset.marketingCopy.supporting}
+            </p>
+          </div>
           {assets.length > 1 && (
             <>
               <div className="mt-3 flex items-center justify-between gap-3">
