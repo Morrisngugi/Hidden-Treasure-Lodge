@@ -64,9 +64,9 @@ export const roomCategories = [
     rates: [
       {
         id: "deluxe-single-occupancy",
-        label: "Single-Occupancy",
-        amount: "4,000",
-        maxGuestsPerRoom: 1,
+        label: "2 Persons",
+        amount: "4,500",
+        maxGuestsPerRoom: 2,
       },
     ],
   },
@@ -114,8 +114,8 @@ export const roomCategories = [
     rates: [
       {
         id: "standard",
-        label: "Standard",
-        amount: "3,000",
+        label: "2 Persons",
+        amount: "3,500",
         maxGuestsPerRoom: 2,
       },
     ],

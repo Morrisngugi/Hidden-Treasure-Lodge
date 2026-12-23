@@ -41,7 +41,7 @@ export default function HomePage() {
             >
               Where Comfort
               <br />
-              Meets Nature
+              Meets Pleasure
             </h1>
             <HeroTypewriter />
             <p className="mx-auto mt-7 max-w-2xl text-base leading-7 text-white/90 sm:text-lg">

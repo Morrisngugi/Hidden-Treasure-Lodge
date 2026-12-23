@@ -13,7 +13,7 @@ const allura = localFont({
 export const metadata: Metadata = {
   title: "Hidden Treasure Lodge",
   description:
-    "Discover Hidden Treasure Lodge, where comfort meets nature.",
+    "Discover Hidden Treasure Lodge, where comfort Meets Pleasure.",
   icons: {
     icon: [
       {

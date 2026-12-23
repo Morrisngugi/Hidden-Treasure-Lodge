@@ -5,7 +5,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <p className="font-serif text-3xl">Hidden Treasure Lodge</p>
-          <p className="mt-3 font-serif text-xl text-gold">Where Comfort Meets Nature</p>
+          <p className="mt-3 font-serif text-xl text-gold">Where Comfort Meets Pleasure</p>
           <p className="mt-6 max-w-md text-sm leading-6 text-white/65">
             A refined place for accommodation, dining, meetings, experiences and wellness.
           </p>

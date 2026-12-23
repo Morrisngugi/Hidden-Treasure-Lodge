@@ -40,7 +40,7 @@ export function Header() {
           <span className="block rounded-[6px] bg-white/95 px-2 py-1">
             <Image
               src={publicAssetPath("/images/logo-1.png")}
-              alt="Hidden Treasure Lodge, Where Comfort Meets Nature"
+              alt="Hidden Treasure Lodge, Where Comfort Meets Pleasure"
               width={114}
               height={59}
               priority
