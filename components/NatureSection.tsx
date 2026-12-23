@@ -33,27 +33,60 @@ export function NatureSection() {
               id="location-title"
               className="mt-5 font-serif text-4xl leading-[1.05] text-white sm:text-6xl"
             >
-              Find us in {enquiryContacts.location}.
+              Find Your Way to Hidden Treasure.
             </h2>
             <p className="mt-6 text-base leading-8 text-white/70">
-              Hidden Treasure Lodge is near Chuka University, along the Nairobi–Meru Highway.
+              Find Hidden Treasure Lodge on the Meru–Nairobi Highway in Giampampo, around 2 km
+              past Chuka University.
             </p>
 
             <dl className="mt-8 grid gap-5 text-sm">
               <div>
-                <dt className="text-white/55">Location</dt>
+                <dt className="text-white/55">Address</dt>
                 <dd className="mt-1 font-semibold text-white">
-                  {enquiryContacts.location}
+                  {enquiryContacts.address}
                 </dd>
               </div>
               <div>
-                <dt className="text-white/55">Directions</dt>
+                <dt className="text-white/55">Landmark</dt>
                 <dd className="mt-1 font-semibold text-white">
-                  Approximately 2 km past Chuka University on the Nairobi–Meru Highway
+                  {enquiryContacts.locationGuidance}
                 </dd>
               </div>
             </dl>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={enquiryContacts.googleMapsDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get directions to Hidden Treasure Lodge"
+                className="inline-flex rounded-[8px] bg-gold px-5 py-3 text-sm font-bold text-ink transition hover:bg-white"
+              >
+                Get Directions
+              </a>
+              <a
+                href={enquiryContacts.googleMapsLocationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Hidden Treasure Lodge in Google Maps"
+                className="inline-flex rounded-[8px] border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-gold hover:text-gold"
+              >
+                View lodge on Google Maps
+              </a>
+            </div>
           </div>
+        </div>
+
+        <div className="mt-12 overflow-hidden rounded-[16px] border border-white/10">
+          <iframe
+            src={enquiryContacts.googleMapsEmbedUrl}
+            title="Map showing Hidden Treasure Lodge in Giampampo, Chuka"
+            className="block h-[300px] w-full sm:h-[380px] lg:h-[420px]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
       </div>
     </section>

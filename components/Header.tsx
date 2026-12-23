@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState, type MouseEvent } from "react";
+import { enquiryContacts } from "@/lib/enquiryContacts";
 import { publicAssetPath } from "@/lib/publicAssetPath";
 
 const navigation = [
@@ -11,6 +12,7 @@ const navigation = [
   { label: "Experiences", href: "#experiences" },
   { label: "Wellness", href: "#wellness" },
   { label: "Gallery", href: "#gallery" },
+  { label: "Get Directions", href: enquiryContacts.googleMapsDirectionsUrl, external: true },
 ];
 
 export function Header() {
@@ -54,6 +56,9 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
+              aria-label={item.external ? "Get directions to Hidden Treasure Lodge" : undefined}
               className={`rounded-[6px] px-3 py-2 text-sm font-semibold transition ${
                 scrolled
                   ? "text-ink hover:bg-gold/15 hover:text-ink"
@@ -92,6 +97,9 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={closeMobileMenu}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  aria-label={item.external ? "Get directions to Hidden Treasure Lodge" : undefined}
                   className="border-b border-ink/10 py-4 text-base font-semibold text-ink"
                 >
                   {item.label}

@@ -85,6 +85,15 @@ export function Footer() {
           >
             Stay enquiry
           </a>
+          <a
+            href={enquiryContacts.googleMapsDirectionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Get directions to Hidden Treasure Lodge"
+            className="mt-3 inline-flex rounded-[8px] border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-gold hover:text-gold"
+          >
+            Get Directions
+          </a>
         </div>
       </div>
 
