@@ -6,6 +6,7 @@ export type ImageCategory =
   | "Fine Dining"
   | "Club House"
   | "Garden Events"
+  | "Events & Celebrations"
   | "Swimming Pool"
   | "Nature View"
   | "Bonfire"
@@ -31,7 +32,10 @@ export type ImageAsset = {
   alt: string;
   placement: ImagePlacement;
   position: string;
-  photographyStatus: "reference" | "owner-authorized";
+  photographyStatus:
+    | "reference"
+    | "owner-authorized"
+    | "official-site-rights-unconfirmed";
   marketingCopy?: CarouselMarketingCopy;
 };
 
@@ -55,12 +59,12 @@ export const imageAssets = {
     photographyStatus: "reference",
   },
   hero: {
-    path: publicAssetPath("/images/Nature View.jpg"),
+    path: publicAssetPath("/images/official-site/IMG-20251226-WA0007.jpg"),
     category: "Nature View",
-    alt: "Forest and mountain landscape with a river.",
-    placement: "Homepage hero",
-    position: "center",
-    photographyStatus: "reference",
+    alt: "Wooden footbridge crossing a stream toward a garden seating area.",
+    placement: "Experience",
+    position: "left bottom",
+    photographyStatus: "official-site-rights-unconfirmed",
   },
   accommodation: {
     path: publicAssetPath("/images/rooms/Standard room 1.jpeg"),
@@ -250,20 +254,40 @@ export const imageAssets = {
     },
   },
   conference: {
-    path: publicAssetPath("/images/Conference Hall.jpg"),
+    path: publicAssetPath("/images/official-site/IMG_7557-scaled.jpg"),
     category: "Conference Hall",
-    alt: "Modern conference room arranged with tables and chairs.",
+    alt: "Conference hall arranged with white-clothed tables, cushioned chairs and bottled drinks by large windows.",
     placement: "Conference and events",
-    position: "center",
-    photographyStatus: "reference",
+    position: "right center",
+    photographyStatus: "official-site-rights-unconfirmed",
   },
   gardenEvents: {
-    path: publicAssetPath("/images/Garden Events.jpg"),
+    path: publicAssetPath(
+      "/images/official-site/1000101021_65178736d261e58505350acb2cca5614-28_07_2025-20_40_06.jpg",
+    ),
     category: "Garden Events",
-    alt: "White ceremony chairs arranged along a garden aisle.",
+    alt: "Outdoor wooden tables and chairs with parasols on a lawn amid dense greenery.",
     placement: "Conference and events",
     position: "center",
-    photographyStatus: "reference",
+    photographyStatus: "official-site-rights-unconfirmed",
+    marketingCopy: {
+      category: "Garden Events",
+      headline: "Gather Among the Green.",
+      supporting: "Outdoor tables and shaded seating set a relaxed scene for shared occasions.",
+    },
+  },
+  eventCelebration: {
+    path: publicAssetPath("/images/official-site/IMG-20251220-WA0005.jpg"),
+    category: "Events & Celebrations",
+    alt: "Indoor room set with rows of chairs in white and dark covers beneath a balloon arch.",
+    placement: "Conference and events",
+    position: "center 45%",
+    photographyStatus: "official-site-rights-unconfirmed",
+    marketingCopy: {
+      category: "Events & Celebrations",
+      headline: "A Setting for Shared Moments.",
+      supporting: "Rows of dressed chairs and a decorative arch frame an indoor gathering.",
+    },
   },
   ziplining: {
     path: publicAssetPath("/images/rooms/ziplining.jpeg"),
@@ -306,12 +330,14 @@ export const imageAssets = {
     photographyStatus: "owner-authorized",
   },
   bonfire: {
-    path: publicAssetPath("/images/Bonfire.jpg"),
+    path: publicAssetPath(
+      "/images/official-site/490018919_662569436722576_3704965276814205325_n.jpg",
+    ),
     category: "Bonfire",
-    alt: "Outdoor bonfire with lanterns and dining tables at dusk.",
+    alt: "Lit outdoor firepit surrounded by low seating and tables at night.",
     placement: "Experience",
     position: "center",
-    photographyStatus: "reference",
+    photographyStatus: "official-site-rights-unconfirmed",
   },
   massage: {
     path: publicAssetPath("/images/rooms/massage.jpeg"),
@@ -362,6 +388,7 @@ export const galleryAssets = [
   imageAssets.fineDining,
   imageAssets.conference,
   imageAssets.gardenEvents,
+  imageAssets.eventCelebration,
   imageAssets.massage,
   imageAssets.gym,
   imageAssets.ziplining,

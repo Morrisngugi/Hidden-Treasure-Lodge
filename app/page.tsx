@@ -228,7 +228,7 @@ export default function HomePage() {
               description="Spaces for conferences, meetings and garden events."
               centered
             />
-            <div className="mt-14 grid gap-6 md:grid-cols-2">
+            <div className="mt-14 grid gap-6 md:grid-cols-2 md:items-start">
               <ImageCard
                 asset={imageAssets.conference}
                 title="Meetings & conferences"
@@ -236,8 +236,9 @@ export default function HomePage() {
               />
               <ImageCard
                 asset={imageAssets.gardenEvents}
-                title="Weddings & celebrations"
-                description="A garden setting for weddings and celebrations."
+                additionalAssets={[imageAssets.eventCelebration]}
+                title="Events & celebrations"
+                description="Explore outdoor garden seating and an indoor room arranged for gatherings."
               />
             </div>
             <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-6 text-stone">
@@ -259,10 +260,11 @@ export default function HomePage() {
               <div className="relative min-h-[520px] overflow-hidden rounded-[16px] lg:col-span-7">
                 <Image
                   src={imageAssets.hero.path}
-                  alt="Forest and mountain landscape with a river"
+                  alt={imageAssets.hero.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
+                  style={{ objectPosition: imageAssets.hero.position }}
                 />
                 <PhotographyLabel asset={imageAssets.hero} />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />

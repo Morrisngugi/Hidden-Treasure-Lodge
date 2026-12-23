@@ -14,7 +14,7 @@ export function NatureSection() {
           <div className="relative min-h-[420px] overflow-hidden rounded-[16px]">
             <Image
               src={imageAssets.hero.path}
-              alt="Forest and mountain landscape with a river"
+              alt={imageAssets.hero.alt}
               fill
               sizes="(max-width: 1024px) 100vw, 55vw"
               className="object-cover"
