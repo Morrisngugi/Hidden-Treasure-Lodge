@@ -198,8 +198,8 @@ export default function HomePage() {
               <ImageCard
                 asset={imageAssets.fineDining}
                 additionalAssets={[
-                  imageAssets.diningRoomRedSeating,
                   imageAssets.diningRoomBlueSeating,
+                  imageAssets.diningRoomRedSeating,
                   imageAssets.diningBuffetChapati,
                 ]}
                 title="Fine dining"

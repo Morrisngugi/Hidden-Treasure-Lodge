@@ -114,18 +114,18 @@ export const imageAssets = {
     position: "center",
     photographyStatus: "owner-authorized",
   },
-  diningRoomRedSeating: {
+  diningRoomBlueSeating: {
     path: publicAssetPath("/images/dining/dining-room-red-seating-img-0175.jpg"),
     category: "Fine Dining",
-    alt: "Dining tables surrounded by bright red chairs.",
+    alt: "Dining tables with blue upholstered chairs in a bright room.",
     placement: "Dining introduction",
     position: "center",
     photographyStatus: "owner-authorized",
   },
-  diningRoomBlueSeating: {
+  diningRoomRedSeating: {
     path: publicAssetPath("/images/dining/dining-room-blue-seating-eos-r-4266.jpg"),
     category: "Fine Dining",
-    alt: "Dining tables and blue upholstered chairs arranged in a bright room.",
+    alt: "Dining tables surrounded by bright red chairs.",
     placement: "Dining introduction",
     position: "center",
     photographyStatus: "owner-authorized",
@@ -149,7 +149,7 @@ export const imageAssets = {
   clubHouseDiningRoom: {
     path: publicAssetPath("/images/dining/club-house-dining-room-eos-r-4370.jpg"),
     category: "Club House",
-    alt: "Guests seated in a dining room beneath a colorful canopy.",
+    alt: "Dining tables and chairs in the Club House beside the bar.",
     placement: "Dining introduction",
     position: "center",
     photographyStatus: "owner-authorized",
