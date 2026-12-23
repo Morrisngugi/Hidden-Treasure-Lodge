@@ -89,6 +89,11 @@ export const imageAssets = {
     placement: "Accommodation introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Cottages",
+      headline: "A Kitchenette for Everyday Ease.",
+      supporting: "A separate sink and counter bring a practical touch to your cottage stay.",
+    },
   },
   standardRoom: {
     path: publicAssetPath("/images/rooms/standard-room.jpg"),
@@ -105,6 +110,11 @@ export const imageAssets = {
     placement: "Accommodation introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Standard Room",
+      headline: "A Room to Settle Into.",
+      supporting: "A neatly made bed and open doorway set a calm tone for your stay.",
+    },
   },
   standardRoomSecondPhoto: {
     path: publicAssetPath("/images/rooms/standard 1.jpeg"),
@@ -113,6 +123,11 @@ export const imageAssets = {
     placement: "Accommodation introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Standard Room",
+      headline: "Thoughtful Touches, Ready for You.",
+      supporting: "Bright bedding and a towel detail make a welcoming first impression.",
+    },
   },
   deluxeRoom: {
     path: publicAssetPath("/images/rooms/deluxe-room.jpg"),
@@ -129,6 +144,11 @@ export const imageAssets = {
     placement: "Accommodation introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Deluxe Room",
+      headline: "A Soft Place to Land.",
+      supporting: "A neatly made bed and warm yellow accents create a calm welcome.",
+    },
   },
   deluxeRoomSecondPhoto: {
     path: publicAssetPath("/images/rooms/durex 1.jpeg"),
@@ -137,6 +157,11 @@ export const imageAssets = {
     placement: "Accommodation introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Deluxe Room",
+      headline: "A Warm Welcome to Rest.",
+      supporting: "Turquoise curtains and a neatly made bed make it easy to unwind.",
+    },
   },
   executiveSuite: {
     path: publicAssetPath("/images/rooms/executive-suite.jpg"),
@@ -153,6 +178,11 @@ export const imageAssets = {
     placement: "Accommodation introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Executive Suite",
+      headline: "A Quiet Corner of Your Own.",
+      supporting: "A sofa and small table offer a comfortable place to sit back.",
+    },
   },
   executiveSittingArea: {
     path: publicAssetPath("/images/rooms/executive-suite-sitting-area.jpg"),
@@ -161,6 +191,11 @@ export const imageAssets = {
     placement: "Accommodation introduction",
     position: "center",
     photographyStatus: "owner-authorized",
+    marketingCopy: {
+      category: "Executive Suite",
+      headline: "Beyond the Bedroom.",
+      supporting: "A sofa and coffee table make room to pause in the suite.",
+    },
   },
   fineDining: {
     path: publicAssetPath("/images/dining/dining-guests-eos-r-4309.jpg"),
@@ -272,8 +307,8 @@ export const imageAssets = {
     photographyStatus: "official-site-rights-unconfirmed",
     marketingCopy: {
       category: "Garden Events",
-      headline: "Gather Among the Green.",
-      supporting: "Outdoor tables and shaded seating set a relaxed scene for shared occasions.",
+      headline: "Take the Moment Outdoors.",
+      supporting: "Settle beneath the parasols and enjoy time together in the garden.",
     },
   },
   eventCelebration: {
@@ -285,8 +320,8 @@ export const imageAssets = {
     photographyStatus: "official-site-rights-unconfirmed",
     marketingCopy: {
       category: "Events & Celebrations",
-      headline: "A Setting for Shared Moments.",
-      supporting: "Rows of dressed chairs and a decorative arch frame an indoor gathering.",
+      headline: "A Room with a Sense of Occasion.",
+      supporting: "A decorative arch and dressed chairs lend a celebratory touch to the room.",
     },
   },
   ziplining: {

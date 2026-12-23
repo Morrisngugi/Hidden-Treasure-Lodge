@@ -30,8 +30,13 @@ export function RoomDetailTemplate({
                 style={{ objectPosition: photo.position }}
               />
             </div>
-            <figcaption className="bg-cream px-3 py-2 text-xs leading-5 text-stone">
-              {photo.alt}
+            <figcaption className="bg-cream px-3 py-3">
+              <p className="font-serif text-sm text-ink">
+                {photo.marketingCopy.headline}
+              </p>
+              <p className="mt-1 text-xs leading-5 text-stone">
+                {photo.marketingCopy.supporting}
+              </p>
             </figcaption>
           </figure>
         ))}

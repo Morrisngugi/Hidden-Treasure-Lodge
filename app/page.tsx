@@ -205,7 +205,7 @@ export default function HomePage() {
                   imageAssets.diningBuffetChapati,
                 ]}
                 title="Fine dining"
-                description="Enjoy fine dining at Hidden Treasure Lodge."
+                description="A warm restaurant setting for unhurried meals and easy conversation."
               />
               <ImageCard
                 asset={imageAssets.clubHouse}
@@ -214,7 +214,7 @@ export default function HomePage() {
                   imageAssets.clubHouseBilliards,
                 ]}
                 title="Club house"
-                description="A comfortable lounge for time together."
+                description="A relaxed lounge for good company and a welcome change of pace."
               />
             </div>
           </div>
@@ -225,20 +225,20 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Meetings & Events"
               title="Gather with purpose."
-              description="Spaces for conferences, meetings and garden events."
+              description="A welcoming setting for focused conversations and well-planned gatherings."
               centered
             />
             <div className="mt-14 grid gap-6 md:grid-cols-2 md:items-start">
               <ImageCard
                 asset={imageAssets.conference}
-                title="Meetings & conferences"
-                description="A setting for meetings and conferences."
+                title="Bring Ideas Into Focus."
+                description="A considered table setup makes space for people to share ideas and hear one another."
               />
               <ImageCard
                 asset={imageAssets.gardenEvents}
                 additionalAssets={[imageAssets.eventCelebration]}
-                title="Events & celebrations"
-                description="Explore outdoor garden seating and an indoor room arranged for gatherings."
+                title="Make Room for a Good Celebration."
+                description="Choose a garden table or a decorated indoor room for the gathering you have in mind."
               />
             </div>
             <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-6 text-stone">
@@ -270,17 +270,17 @@ export default function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-8">
                   <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-gold">Nature</p>
-                  <h3 className="mt-3 font-serif text-4xl text-white">Natural surroundings</h3>
+                  <h3 className="mt-3 font-serif text-4xl text-white">Find Your Moment of Calm.</h3>
                   <p className="mt-2 text-sm text-white/75">
-                    Take a moment to enjoy the natural surroundings.
+                    A footbridge, flowing water and garden greenery invite a quieter pace.
                   </p>
                 </div>
               </div>
               <div className="grid gap-6 lg:col-span-5">
                 <ImageCard
                   asset={imageAssets.swimmingPool}
-                  title="Swimming pool"
-                  description="A pool and landscaped outdoor setting."
+                  title="Take a Poolside Pause."
+                  description="Cool off in the outdoor pool, then linger by the water among the loungers and umbrellas."
                   dark
                 />
                 <div className="rounded-[16px] border border-white/10 bg-white/[0.06] p-7">
@@ -288,10 +288,10 @@ export default function HomePage() {
                     Outdoor experiences
                   </p>
                   <h3 className="mt-4 font-serif text-2xl text-white">
-                    Time outdoors
+                    Make More of the Outdoors.
                   </h3>
                   <p className="mt-4 text-sm leading-6 text-white/65">
-                    Enjoy the open air and spend time together outdoors.
+                    Take a breather among the greenery and make time for each other.
                   </p>
                 </div>
               </div>
@@ -306,13 +306,13 @@ export default function HomePage() {
                   Bring your team together.
                 </h3>
                 <p className="mt-4 max-w-2xl text-sm leading-6 text-white/70">
-                  Make time for shared team-building activities at Hidden Treasure Lodge.
+                  Make every challenge a chance to communicate, collaborate and support one another.
                 </p>
               </div>
               <ImageCard
                 asset={imageAssets.teamBuilding}
-                title="An outdoor ropes course"
-                description="Participants navigate a suspended course beneath the trees."
+                title="Take On the Course Together."
+                description="Make every step a shared effort on the lodge's suspended ropes course."
                 dark
               />
             </div>
@@ -331,12 +331,12 @@ export default function HomePage() {
               <ImageCard
                 asset={imageAssets.massage}
                 title="Massage & Sauna"
-                description="Unwind with massage and sauna."
+                description="Slow down with a massage and a quieter moment in the sauna."
               />
               <ImageCard
                 asset={imageAssets.gym}
                 title="Gym & Wellness Centre"
-                description="Keep active at the Gym & Wellness Centre."
+                description="Keep your movement routine going during your stay."
               />
             </div>
           </div>
@@ -347,7 +347,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Gallery"
               title="Spaces & experiences."
-              description="Explore photographs across accommodation, dining and recreation."
+              description="See the rooms, gathering places and experiences that shape a stay at Hidden Treasure Lodge."
               centered
             />
             <div className="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3">

@@ -30,6 +30,7 @@ export function RoomCategoryCard({ category }: RoomCategoryCardProps) {
           Accommodation
         </p>
         <h3 className="mt-3 font-serif text-3xl text-ink">{category.title}</h3>
+        <p className="mt-3 text-sm leading-6 text-stone">{category.marketingTagline}</p>
         <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-ink">
           <Image
             src={roomIconAssets.bed.path}

@@ -1,4 +1,8 @@
-import { imageAssets, type ImageAsset } from "@/lib/images";
+import {
+  imageAssets,
+  type CarouselImageAsset,
+  type ImageAsset,
+} from "@/lib/images";
 
 export type RoomRateOption = {
   id: string;
@@ -11,7 +15,8 @@ export type RoomCategory = {
   id: "cottages" | "deluxe" | "executive-suite" | "standard";
   title: string;
   image: ImageAsset;
-  gallery: ImageAsset[];
+  gallery: CarouselImageAsset[];
+  marketingTagline: string;
   description?: string;
   bedConfiguration: string;
   rates: RoomRateOption[];
@@ -27,6 +32,7 @@ export const roomCategories = [
     title: "Cottages",
     image: imageAssets.cottages,
     gallery: [imageAssets.cottageKitchenette],
+    marketingTagline: "Room to settle in, share time and feel at home.",
     description:
       "The Cottages have two bedrooms and one bathroom. A separate room has a set table, microwave, fridge and a sink for cleaning utensils.",
     bedConfiguration: "Two Queen beds.",
@@ -53,6 +59,7 @@ export const roomCategories = [
       imageAssets.deluxeRoomAdditionalPhoto,
       imageAssets.deluxeRoomSecondPhoto,
     ],
+    marketingTagline: "A calm, comfortable setting to unwind.",
     bedConfiguration: "One Queen bed.",
     rates: [
       {
@@ -71,6 +78,7 @@ export const roomCategories = [
       imageAssets.executiveSittingArea,
       imageAssets.executiveSittingAreaAdditionalPhoto,
     ],
+    marketingTagline: "Space to rest and enjoy time together.",
     bedConfiguration: "Two Queen beds.",
     rates: [
       {
@@ -101,6 +109,7 @@ export const roomCategories = [
       imageAssets.standardRoomAdditionalPhoto,
       imageAssets.standardRoomSecondPhoto,
     ],
+    marketingTagline: "A welcoming place to pause and recharge.",
     bedConfiguration: "One Queen bed.",
     rates: [
       {
