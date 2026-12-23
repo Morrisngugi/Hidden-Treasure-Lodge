@@ -97,7 +97,12 @@ export function StayEnquiryForm() {
       return;
     }
 
-    setValues((current) => ({ ...current, rateOptionId: requestedRate.id }));
+    setValues((current) => ({
+      ...current,
+      rateOptionId: requestedRate.id,
+      guests:
+        requestedRate.maxGuestsPerRoom === 1 ? "1" : current.guests,
+    }));
   }, []);
 
   function updateValue(field: keyof FormValues, value: string) {

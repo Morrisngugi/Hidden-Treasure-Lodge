@@ -63,8 +63,14 @@ export const roomCategories = [
     bedConfiguration: "One Queen bed.",
     rates: [
       {
+        id: "deluxe-single-person",
+        label: "Single occupancy (1 person)",
+        amount: "4,000",
+        maxGuestsPerRoom: 1,
+      },
+      {
         id: "deluxe-single-occupancy",
-        label: "2 Persons",
+        label: "Double occupancy (2 persons)",
         amount: "4,500",
         maxGuestsPerRoom: 2,
       },
@@ -113,8 +119,14 @@ export const roomCategories = [
     bedConfiguration: "One Queen bed.",
     rates: [
       {
+        id: "standard-single-person",
+        label: "Single occupancy (1 person)",
+        amount: "3,000",
+        maxGuestsPerRoom: 1,
+      },
+      {
         id: "standard",
-        label: "2 Persons",
+        label: "Double occupancy (2 persons)",
         amount: "3,500",
         maxGuestsPerRoom: 2,
       },
