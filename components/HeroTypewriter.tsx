@@ -37,8 +37,7 @@ export function HeroTypewriter() {
     }
 
     const phrase = phrases[phraseIndex];
-    const delay =
-      phase === "hold" ? 1800 : phase === "erase" ? 42 : 78;
+    const delay = phase === "hold" ? 5000 : phase === "erase" ? 42 : 78;
     const timeoutId = window.setTimeout(() => {
       if (phase === "hold") {
         setPhase("erase");
@@ -50,7 +49,11 @@ export function HeroTypewriter() {
           setPhase("type");
         }
       } else if (characterCount < phrase.length) {
-        setCharacterCount((currentCount) => currentCount + 1);
+        const nextCount = characterCount + 1;
+        setCharacterCount(nextCount);
+        if (nextCount === phrase.length) {
+          setPhase("hold");
+        }
       } else {
         setPhase("hold");
       }
