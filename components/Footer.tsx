@@ -10,7 +10,41 @@ const socialLinks = [
     label: "Instagram",
     href: "https://www.instagram.com/hiddentreasurelodge?knvt=MWd6eWY3c2IzMDJoYg==",
   },
-];
+] as const;
+
+function SocialIcon({ label }: { label: (typeof socialLinks)[number]["label"] }) {
+  if (label === "Facebook") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="currentColor">
+        <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.5-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.2v3h2.8v8h3.5Z" />
+      </svg>
+    );
+  }
+
+  if (label === "TikTok") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="currentColor">
+        <path d="M19.6 6.7a4.9 4.9 0 0 1-3.8-4.7V1h-3.7v14.8a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6.1.9.1v-3.8a6.7 6.7 0 1 0 5.5 6.6V9a8.5 8.5 0 0 0 4.9 1.6V6.9a4.8 4.8 0 0 1-1.1-.2Z" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none">
+      <rect
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="5"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
+      <circle cx="17.5" cy="6.5" r="1.25" fill="currentColor" />
+    </svg>
+  );
+}
 
 export function Footer() {
   return (
@@ -25,7 +59,7 @@ export function Footer() {
           </p>
           <nav
             aria-label="Social media"
-            className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm"
+            className="mt-6 flex items-center gap-3"
           >
             {socialLinks.map((link) => (
               <a
@@ -34,9 +68,9 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Hidden Treasure Lodge on ${link.label}`}
-                className="text-white/75 underline decoration-white/25 underline-offset-4 hover:text-gold"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white/75 transition hover:bg-white/10 hover:text-gold"
               >
-                {link.label}
+                <SocialIcon label={link.label} />
               </a>
             ))}
           </nav>
